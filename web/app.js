@@ -31,7 +31,7 @@ $("#build").onclick=async()=>{
   $("#build").disabled=true;$("#runlink").classList.add("hidden");
   const job=crypto.randomUUID();
   try{
-    await api("/repos/"+repo);
+    const repository=await api("/repos/"+repo);\n    if(!repository.private) throw new Error("Per proteggere i payload caricati, il repository deve essere PRIVATO. Cambia la visibilità in Settings → General → Danger Zone, poi riprova.");
     setStatus("Validazione e caricamento dei payload…",8);
     for(let i=0;i<files.length;i++){
       const f=files[i];
