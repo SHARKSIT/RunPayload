@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s);
 const files=[];
-const repo="SHARKSIT/RunPayload";
+const repo="SHARKSIT/RunPayload-Build";
 const token=()=>$("#token").value.trim();
 const setStatus=(s,p)=>{$("#status").textContent=s;$("#progress").style.width=p+"%";};
 function render(){
@@ -17,7 +17,7 @@ function render(){
 }
 function add(list){for(const f of list){if(!f.name.toLowerCase().endsWith(".elf"))continue;if(!files.some(x=>x.name===f.name&&x.size===f.size))files.push(f);}render();}
 $("#files").addEventListener("change",e=>{add(e.target.files);e.target.value="";});
-$("#drop").addEventListener("dragover",e=>{e.preventDefault();});
+$("#drop").addEventListener("dragover",e=>e.preventDefault());
 $("#drop").addEventListener("drop",e=>{e.preventDefault();add(e.dataTransfer.files);});
 $("#token").addEventListener("input",render);
 async function api(path,method="GET",body){
@@ -31,8 +31,10 @@ $("#build").onclick=async()=>{
   $("#build").disabled=true;$("#runlink").classList.add("hidden");
   const job=crypto.randomUUID();
   try{
-    const repository=await api("/repos/"+repo);\n    if(!repository.private) throw new Error("Per proteggere i payload caricati, il repository deve essere PRIVATO. Cambia la visibilità in Settings → General → Danger Zone, poi riprova.");
-    setStatus("Validazione e caricamento dei payload…",8);
+    const repository=await api("/repos/"+repo);
+    if(!repository.private)throw new Error("Il repository di compilazione deve essere privato.");
+    if(repository.default_branch!=="main")throw new Error("Il repository privato deve usare il branch main.");
+    setStatus("Validazione e caricamento dei payload…",5);
     for(let i=0;i<files.length;i++){
       const f=files[i];
       if(f.size<64)throw new Error(f.name+": file troppo piccolo per essere un ELF");
@@ -42,10 +44,10 @@ $("#build").onclick=async()=>{
       let binary="";const step=0x8000;for(let j=0;j<bytes.length;j+=step)binary+=String.fromCharCode(...bytes.subarray(j,j+step));
       const content=btoa(binary);
       await api("/repos/"+repo+"/contents/incoming/"+job+"/"+String(i+1).padStart(3,"0")+"-"+f.name,"PUT",{message:"Upload RunPayload build "+job,content,branch:"main"});
-      setStatus("Caricamento "+(i+1)+"/"+files.length+"…",10+Math.round(55*(i+1)/files.length));
+      setStatus("Caricamento "+(i+1)+"/"+files.length+"…",5+Math.round(65*(i+1)/files.length));
     }
     await api("/repos/"+repo+"/actions/workflows/build.yml/dispatches","POST",{ref:"main",inputs:{job_id:job}});
-    setStatus("Build avviata! Attendi il completamento su GitHub Actions.",75);
+    setStatus("Build avviata! GitHub Actions sta preparando il launcher.",75);
     const link="https://github.com/"+repo+"/actions";
     $("#runlink").href=link;$("#runlink").textContent="Apri GitHub Actions per seguire la build e scaricare l'artefatto ↗";$("#runlink").classList.remove("hidden");
     setStatus("Workflow inviato correttamente. L'artefatto sarà disponibile al termine.",80);
