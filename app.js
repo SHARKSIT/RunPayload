@@ -75,7 +75,7 @@ async function requestJson(path, options = {}) {
   const response = await fetch(API + path, options);
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.error || "Errore del servizio (HTTP " + response.status + ").");
+    throw new Error(data.error || "Service error (HTTP " + response.status + ").");
   }
   return data;
 }
@@ -87,11 +87,11 @@ async function waitForBuild(job) {
     const result = await requestJson("/status?job=" + encodeURIComponent(job));
 
     if (result.ready) {
-      setStatus("Build completata! Recupero RunPayload.elf…", 95);
+      setStatus("Build completed! Retrieving RunPayload.elf…", 95);
       const response = await fetch(API + "/download?job=" + encodeURIComponent(job));
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
-        throw new Error(error.error || "Impossibile scaricare l'artefatto.");
+        throw new Error(error.error || "Unable to download the build artifact.");
       }
 
       const blob = await response.blob();
@@ -102,24 +102,24 @@ async function waitForBuild(job) {
       link.textContent = "Download RunPayload.elf (ZIP)";
       link.removeAttribute("target");
       link.hidden = false;
-      setStatus("Completato! Scarica lo ZIP: contiene RunPayload.elf.", 100);
+      setStatus("Done! Download the ZIP file: it contains RunPayload.elf.", 100);
       return;
     }
 
     if (result.status === "completed") {
-      throw new Error("La compilazione è terminata con esito: " + (result.conclusion || "sconosciuto") + ".");
+      throw new Error("The build finished with result: " + (result.conclusion || "unknown") + ".");
     }
 
     setStatus(
       result.status === "in_progress"
-        ? "Compilazione in corso su GitHub Actions…"
-        : "Build in coda su GitHub Actions…",
+        ? "Build in progress on GitHub Actions…"
+        : "Build queued on GitHub Actions…",
       85
     );
     await new Promise(resolve => setTimeout(resolve, 5000));
   }
 
-  throw new Error("Tempo massimo di attesa superato. Controlla i dettagli della compilazione.");
+  throw new Error("Maximum wait time exceeded. Check the build details.");
 }
 
 $("#build").addEventListener("click", async () => {
@@ -128,7 +128,7 @@ $("#build").addEventListener("click", async () => {
   building = true;
   $("#runlink").hidden = true;
   render();
-  setStatus("Controllo e caricamento dei payload…", 5);
+  setStatus("Checking and uploading payloads…", 5);
 
   try {
     const form = new FormData();
@@ -138,12 +138,12 @@ $("#build").addEventListener("click", async () => {
     form.append("end_message", "RunPayload");
 
     const started = await requestJson("/build", { method: "POST", body: form });
-    if (!started.job) throw new Error("Il servizio non ha restituito un ID di compilazione.");
+    if (!started.job) throw new Error("The service did not return a build ID.");
 
-    setStatus("Payload caricati. Attendo la compilazione…", 75);
+    setStatus("Payloads uploaded. Waiting for the build…", 75);
     await waitForBuild(started.job);
   } catch (error) {
-    setStatus("Errore: " + error.message, 0);
+    setStatus("Error: " + error.message, 0);
   } finally {
     building = false;
     render();
