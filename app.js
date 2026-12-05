@@ -85,13 +85,6 @@ async function waitForBuild(job) {
   while (Date.now() - started < 20 * 60 * 1000) {
     const result = await requestJson("/status?job=" + encodeURIComponent(job));
 
-    if (result.run_url) {
-      const link = $("#runlink");
-      link.href = result.run_url;
-      link.textContent = "Apri i dettagli della compilazione ↗";
-      link.classList.remove("hidden");
-    }
-
     if (result.ready) {
       setStatus("Build completata! Recupero RunPayload.elf…", 95);
       const response = await fetch(API + "/download?job=" + encodeURIComponent(job));
