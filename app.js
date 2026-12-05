@@ -70,6 +70,7 @@ $("#build").onclick=async()=>{
   const job=crypto.randomUUID();
   const branch="runpayload/"+job;
   let branchCreated=false;
+  let workflowDispatched=false;
   try{
     const repository=await api("/repos/"+repo);
     if(!repository.private)throw new Error("Il repository di compilazione deve essere privato.");
@@ -90,13 +91,12 @@ $("#build").onclick=async()=>{
       setStatus("Caricamento "+(i+1)+"/"+files.length+"…",5+Math.round(65*(i+1)/files.length));
     }
     await api("/repos/"+repo+"/actions/workflows/build.yml/dispatches","POST",{ref:branch,inputs:{job_id:job}});
+    workflowDispatched=true;
     setStatus("Workflow inviato. Attendo la compilazione…",80);
     await monitorBuild(job,branch);
   }catch(e){
-    if(branchCreated){
-      // Se il workflow è stato avviato, sarà lui a eliminare il branch al termine.
-      if(!$("#runlink").classList.contains("hidden"))showActionsLink();
-      else{try{await api("/repos/"+repo+"/git/refs/heads/"+branch,"DELETE");}catch(cleanupError){console.error("Cleanup branch failed",cleanupError);}}
+    if(branchCreated&&!workflowDispatched){
+      try{await api("/repos/"+repo+"/git/refs/heads/"+branch,"DELETE");}catch(cleanupError){console.error("Cleanup branch failed",cleanupError);}
     }
     if(!$("#status").textContent.startsWith("Build "))setStatus("Errore: "+e.message,0);
     else $("#status").textContent+=" "+e.message;
