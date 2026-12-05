@@ -101,7 +101,7 @@ async function waitForBuild(job) {
       link.download = "RunPayload-" + job + ".zip";
       link.textContent = "Download RunPayload.elf (ZIP)";
       link.removeAttribute("target");
-      link.removeAttribute("hidden");
+      link.style.display = "inline-block";
       setStatus("Completato! Scarica lo ZIP: contiene RunPayload.elf.", 100);
       return;
     }
@@ -126,7 +126,7 @@ $("#build").addEventListener("click", async () => {
   if (!files.length || building) return;
 
   building = true;
-  $("#runlink").setAttribute("hidden", "");
+  $("#runlink").style.display = "none";
   render();
   setStatus("Controllo e caricamento dei payload…", 5);
 
