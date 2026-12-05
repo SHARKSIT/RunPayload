@@ -110,7 +110,7 @@ async function waitForBuild(job) {
       const link = $("#runlink");
       link.href = url;
       link.download = "RunPayload-" + job + ".zip";
-      link.textContent = "Scarica RunPayload.elf (ZIP) ↓";
+      link.textContent = "Download RunPayload.elf (ZIP)";
       link.removeAttribute("target");
       link.classList.remove("hidden");
       setStatus("Completato! Scarica lo ZIP: contiene RunPayload.elf.", 100);
