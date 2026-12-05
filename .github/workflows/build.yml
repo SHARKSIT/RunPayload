@@ -1,0 +1,82 @@
+name: Build RunPayload
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: Upload batch identifier
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runpayload-${{ inputs.job_id }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate job id
+        env:
+          JOB_ID: ${{ inputs.job_id }}
+        run: |
+          [[ "$JOB_ID" =~ ^[a-f0-9-]{8,64}$ ]] || { echo "Invalid job id"; exit 1; }
+
+      - name: Collect uploaded ELF files
+        env:
+          JOB_ID: ${{ inputs.job_id }}
+        run: |
+          set -euo pipefail
+          test -d "incoming/$JOB_ID"
+          mkdir -p build-inputs
+          find "incoming/$JOB_ID" -maxdepth 1 -type f -name '*.elf' -print0 | sort -z | xargs -0 -r -I{} cp "{}" build-inputs/
+          test "$(find build-inputs -maxdepth 1 -type f -name '*.elf' | wc -l)" -gt 0
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential binutils unzip curl python3
+
+      - name: Install PS5 Payload SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/ps5-payload-dev/sdk/releases/latest > "$RUNNER_TEMP/sdk.json"
+          python3 - <<'PY'
+          import json, os, re
+          data=json.load(open(os.path.join(os.environ["RUNNER_TEMP"],"sdk.json")))
+          assets=[a for a in data.get("assets",[]) if a.get("name")=="ps5-payload-sdk.zip"]
+          if len(assets)!=1: raise SystemExit("PS5 SDK release asset not found")
+          a=assets[0]; digest=a.get("digest","")
+          if not a["browser_download_url"].startswith("https://github.com/ps5-payload-dev/sdk/releases/download/"): raise SystemExit("Unexpected SDK URL")
+          if not re.fullmatch(r"sha256:[0-9a-fA-F]{64}",digest): raise SystemExit("SDK asset SHA-256 missing")
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write("SDK_URL="+a["browser_download_url"]+"\nSDK_SHA256="+digest[7:]+"\n")
+          PY
+          curl -fL --retry 3 "$SDK_URL" -o "$RUNNER_TEMP/sdk.zip"
+          echo "$SDK_SHA256  $RUNNER_TEMP/sdk.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/sdk.zip" -d "$RUNNER_TEMP"
+          test -f "$RUNNER_TEMP/ps5-payload-sdk/toolchain/prospero.mk"
+          echo "PS5_PAYLOAD_SDK=$RUNNER_TEMP/ps5-payload-sdk" >> "$GITHUB_ENV"
+
+      - name: Build launcher
+        run: |
+          python3 builder/build.py --input-dir build-inputs --output-dir build-out
+          test -s build-out/RunPayload.elf
+          readelf -h build-out/RunPayload.elf | grep -q ELF64
+
+      - name: Upload launcher
+        uses: actions/upload-artifact@v4
+        with:
+          name: RunPayload-${{ inputs.job_id }}
+          path: build-out/RunPayload.elf
+          if-no-files-found: error
+          retention-days: 7
