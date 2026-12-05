@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10141d">
   <title>RunPayload – PS5 ELF Builder</title>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <main class="wrap">
@@ -13,39 +13,39 @@
       <div class="mark">RP</div>
       <div>
         <h1>RunPayload</h1>
-        <p>Unisci più payload PS5 in un unico ELF</p>
+        <p>Combine multiple PS5 payloads into a single ELF</p>
       </div>
       <a class="repo" href="https://github.com/SHARKSIT/RunPayload" target="_blank" rel="noreferrer">GitHub ↗</a>
     </header>
 
     <section class="panel">
-      <h2>1. Payload ELF</h2>
+      <h2>1. ELF Payloads</h2>
       <div id="drop" class="drop">
-        <strong>Trascina qui i file ELF</strong>
-        <span>oppure selezionali dal dispositivo</span>
+        <strong>Drop ELF files here</strong>
+        <span>or select them from your device</span>
         <input id="files" type="file" accept=".elf,application/octet-stream" multiple>
       </div>
       <ol id="items" class="items"></ol>
-      <p class="muted">L'ordine della lista è l'ordine di invio sulla PS5. Usa le frecce per riordinare.</p>
+      <p class="muted">The list order determines the order in which payloads are sent to the PS5. Use the arrows to rearrange them.</p>
     </section>
 
     <section class="panel">
-      <h2>2. Opzioni</h2>
-      <label class="check"><input id="silent" type="checkbox"> Silent – Opzione di test</label>
-      <p class="muted">La selezione è attiva solo nell'interfaccia: non silenzia ancora le notifiche dei payload.</p>
+      <h2>2. Options</h2>
+      <label class="check"><input id="silent" type="checkbox"> Silent – Test option</label>
+      <p class="muted">This option currently only affects the interface. It does not silence payload notifications yet.</p>
     </section>
 
     <section class="panel">
-      <h2>3. Compilazione</h2>
-      <button id="build" disabled>Compila RunPayload.elf</button>
-      <p id="status" class="status">Aggiungi almeno un file ELF per iniziare.</p>
+      <h2>3. Build</h2>
+      <button id="build" disabled>Build RunPayload.elf</button>
+      <p id="status" class="status">Add at least one ELF file to get started.</p>
       <div class="bar"><span id="progress"></span></div>
-      <p class="muted">Genera il tuo RunPayload.elf personalizzato.</p>
+      <p class="muted">Generate your custom RunPayload.elf.</p>
       <a id="runlink" hidden rel="noreferrer">Download RunPayload.elf (ZIP)</a>
     </section>
 
-    <footer>RunPayload · <a href="https://t.me/consiglieguide?utm_source=chatgpt.com" target="_blank" rel="noreferrer"><strong>@consiglieguide su Telegram ↗</strong></a> · MVP in sviluppo</footer>
+    <footer>RunPayload · <a href="https://t.me/consiglieguide?utm_source=chatgpt.com" target="_blank" rel="noreferrer"><strong>@consiglieguide on Telegram ↗</strong></a> · MVP in development</footer>
   </main>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
