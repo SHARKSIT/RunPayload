@@ -1,6 +1,18 @@
 const $ = s => document.querySelector(s);
 const API = "https://runpayload-api.sharksit.workers.dev";
 const files = [];
+
+const translateButton = $("#translate-page");
+if (translateButton) {
+  translateButton.addEventListener("click", () => {
+    const language = $("#translate-language").value;
+    if (language === "it") return;
+    const target = "https://translate.google.com/translate?sl=it&tl=" +
+      encodeURIComponent(language) + "&u=" + encodeURIComponent(window.location.href);
+    window.open(target, "_blank", "noopener,noreferrer");
+  });
+}
+
 let building = false;
 
 const setStatus = (message, percent) => {
