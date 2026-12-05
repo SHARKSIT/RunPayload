@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s);
 const files=[];
+let githubConnected=false;
 const repo="SHARKSIT/RunPayload-Build";
 const token=()=>$("#token").value.trim();
 const setStatus=(s,p)=>{$("#status").textContent=s;$("#progress").style.width=p+"%";};
@@ -13,13 +14,37 @@ function render(){
     const del=document.createElement("button");del.textContent="×";del.className="remove";del.onclick=()=>{files.splice(i,1);render();};
     li.append(name,up,down,del);$("#items").append(li);
   });
-  $("#build").disabled=!files.length||!token();
+  $("#build").disabled=!files.length||!githubConnected;
 }
 function add(list){for(const f of list){if(!f.name.toLowerCase().endsWith(".elf"))continue;if(!files.some(x=>x.name===f.name&&x.size===f.size))files.push(f);}render();}
 $("#files").addEventListener("change",e=>{add(e.target.files);e.target.value="";});
 $("#drop").addEventListener("dragover",e=>e.preventDefault());
 $("#drop").addEventListener("drop",e=>{e.preventDefault();add(e.dataTransfer.files);});
-$("#token").addEventListener("input",render);
+$("#token").addEventListener("input",()=>{
+  githubConnected=false;
+  $("#connection").textContent=token()?"Token da verificare":"Non connesso";
+  $("#connection").className="muted";
+  render();
+});
+$("#connect").addEventListener("click",async()=>{
+  const value=token();
+  if(!value){$("#connection").textContent="Inserisci prima il token";githubConnected=false;render();return;}
+  const button=$("#connect");button.disabled=true;
+  $("#connection").textContent="Verifica connessione…";
+  $("#connection").className="muted";githubConnected=false;render();
+  try{
+    const response=await fetch("https://api.github.com/repos/"+repo,{headers:{Authorization:"Bearer "+value,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.message||("GitHub API "+response.status));
+    if(!data.private)throw new Error("Il repository RunPayload-Build non risulta privato.");
+    githubConnected=true;
+    $("#connection").textContent="Connesso a GitHub ✓";
+    $("#connection").className="muted connected";
+  }catch(error){
+    $("#connection").textContent="Connessione non riuscita: "+error.message;
+    $("#connection").className="muted";
+  }finally{button.disabled=false;render();}
+});
 async function api(path,method="GET",body){
   const r=await fetch("https://api.github.com"+path,{method,headers:{Authorization:"Bearer "+token(),"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
   const data=await r.json().catch(()=>({}));
@@ -65,7 +90,7 @@ async function monitorBuild(job,branch){
   throw new Error("Tempo massimo di attesa superato. La build potrebbe essere ancora in corso: controlla GitHub Actions.");
 }
 $("#build").onclick=async()=>{
-  if(!files.length||!token())return;
+  if(!files.length||!githubConnected)return;
   $("#build").disabled=true;$("#runlink").classList.add("hidden");
   const job=crypto.randomUUID();
   const branch="runpayload/"+job;
