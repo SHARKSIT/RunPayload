@@ -26,6 +26,44 @@ async function api(path,method="GET",body){
   if(!r.ok)throw new Error(data.message||("GitHub API "+r.status));
   return data;
 }
+function showActionsLink(){
+  const a=$("#runlink");a.href="https://github.com/"+repo+"/actions";a.textContent="Apri GitHub Actions ↗";a.removeAttribute("download");a.classList.remove("hidden");
+}
+async function monitorBuild(job,branch){
+  const started=Date.now();
+  let run=null;
+  while(Date.now()-started<20*60*1000){
+    const data=await api("/repos/"+repo+"/actions/runs?branch="+encodeURIComponent(branch)+"&event=workflow_dispatch&per_page=10");
+    run=(data.workflow_runs||[]).find(x=>x.head_branch===branch);
+    if(run){
+      const runUrl=run.html_url||("https://github.com/"+repo+"/actions");
+      const a=$("#runlink");a.href=runUrl;a.textContent="Apri i dettagli della compilazione ↗";a.removeAttribute("download");a.classList.remove("hidden");
+      if(run.status!=="completed"){
+        setStatus(run.status==="queued"?"Build in coda su GitHub Actions…":"Compilazione in corso su GitHub Actions…",85);
+      }else if(run.conclusion==="success"){
+        setStatus("Build completata! Recupero RunPayload.elf…",95);
+        const artifacts=await api("/repos/"+repo+"/actions/runs/"+run.id+"/artifacts");
+        const artifact=(artifacts.artifacts||[]).find(x=>x.name==="RunPayload-"+job&&!x.expired);
+        if(!artifact)throw new Error("Build riuscita, ma l'artefatto non è disponibile o è scaduto.");
+        const response=await fetch("https://api.github.com/repos/"+repo+"/actions/artifacts/"+artifact.id+"/zip",{headers:{Authorization:"Bearer "+token(),"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});
+        if(!response.ok)throw new Error("Impossibile scaricare l'artefatto (HTTP "+response.status+"). Apri GitHub Actions per scaricarlo manualmente.");
+        const blob=await response.blob();
+        const url=URL.createObjectURL(blob);
+        a.href=url;a.download="RunPayload-"+job+".zip";a.textContent="Scarica RunPayload.elf (ZIP) ↓";a.removeAttribute("target");a.classList.remove("hidden");
+        setStatus("Completato! Scarica lo ZIP: contiene RunPayload.elf.",100);
+        return;
+      }else{
+        setStatus("Build "+(run.conclusion||"terminata")+". Apri GitHub Actions per vedere l'errore.",0);
+        throw new Error("La compilazione è terminata con esito: "+(run.conclusion||"sconosciuto")+".");
+      }
+    }else{
+      setStatus("In attesa che GitHub avvii la compilazione…",82);
+    }
+    await new Promise(resolve=>setTimeout(resolve,5000));
+  }
+  showActionsLink();
+  throw new Error("Tempo massimo di attesa superato. La build potrebbe essere ancora in corso: controlla GitHub Actions.");
+}
 $("#build").onclick=async()=>{
   if(!files.length||!token())return;
   $("#build").disabled=true;$("#runlink").classList.add("hidden");
@@ -52,13 +90,16 @@ $("#build").onclick=async()=>{
       setStatus("Caricamento "+(i+1)+"/"+files.length+"…",5+Math.round(65*(i+1)/files.length));
     }
     await api("/repos/"+repo+"/actions/workflows/build.yml/dispatches","POST",{ref:branch,inputs:{job_id:job}});
-    setStatus("Build avviata! GitHub Actions sta preparando il launcher.",75);
-    const link="https://github.com/"+repo+"/actions";
-    $("#runlink").href=link;$("#runlink").textContent="Apri GitHub Actions per seguire la build e scaricare l'artefatto ↗";$("#runlink").classList.remove("hidden");
-    setStatus("Workflow inviato correttamente. Il branch temporaneo verrà eliminato al termine.",80);
+    setStatus("Workflow inviato. Attendo la compilazione…",80);
+    await monitorBuild(job,branch);
   }catch(e){
-    if(branchCreated){try{await api("/repos/"+repo+"/git/refs/heads/"+branch,"DELETE");}catch(cleanupError){console.error("Cleanup branch failed",cleanupError);}}
-    setStatus("Errore: "+e.message,0);
+    if(branchCreated){
+      // Se il workflow è stato avviato, sarà lui a eliminare il branch al termine.
+      if(!$("#runlink").classList.contains("hidden"))showActionsLink();
+      else{try{await api("/repos/"+repo+"/git/refs/heads/"+branch,"DELETE");}catch(cleanupError){console.error("Cleanup branch failed",cleanupError);}}
+    }
+    if(!$("#status").textContent.startsWith("Build "))setStatus("Errore: "+e.message,0);
+    else $("#status").textContent+=" "+e.message;
   }finally{render();}
 };
 render();
