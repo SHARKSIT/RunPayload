@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10141d">
+  <title>RunPayload – PS5 ELF Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header><div class="mark">RP</div><div><h1>RunPayload</h1><p>Unisci più payload PS5 in un unico ELF</p></div><a class="repo" href="https://github.com/SHARKSIT/RunPayload" target="_blank" rel="noreferrer">GitHub ↗</a></header>
+    <section class="panel">
+      <h2>1. Connessione GitHub</h2>
+      <p>Serve un fine-grained token con accesso al solo repository RunPayload e permessi Contents e Actions in lettura/scrittura. Il token resta in memoria in questa scheda.</p>
+      <label for="token">GitHub token</label>
+      <input id="token" type="password" autocomplete="off" placeholder="github_pat_…" />
+      <p id="connection" class="muted">Non connesso</p>
+    </section>
+    <section class="panel">
+      <h2>2. Payload ELF</h2>
+      <div id="drop" class="drop"><strong>Trascina qui i file ELF</strong><span>oppure selezionali dal dispositivo</span><input id="files" type="file" accept=".elf,application/octet-stream" multiple></div>
+      <ol id="items" class="items"></ol>
+      <p class="muted">L'ordine della lista è l'ordine di invio sulla PS5. Usa le frecce per riordinare.</p>
+    </section>
+    <section class="panel">
+      <h2>3. Opzioni</h2>
+      <div class="notice"><strong>Funzioni in sviluppo:</strong> NoDebug, NoToast e notifiche personalizzate non sono ancora implementate nel launcher. Non vengono applicate alla build attuale.</div>
+      <label class="check"><input type="checkbox" disabled> Disattiva notifiche debug (non ancora disponibile)</label>
+      <label class="check"><input type="checkbox" disabled> Disattiva notifiche toast (non ancora disponibile)</label>
+      <label for="start">Notifica iniziale personalizzata</label><input id="start" placeholder="Inizio invio payload PS5 ✅" disabled>
+      <label for="end">Notifica finale personalizzata</label><input id="end" placeholder="Terminato! 😀" disabled>
+    </section>
+    <section class="panel">
+      <h2>4. Compilazione</h2>
+      <button id="build" disabled>Compila RunPayload.elf</button>
+      <p id="status" class="status">Aggiungi almeno un ELF e inserisci il token GitHub.</p>
+      <div class="bar"><span id="progress"></span></div>
+      <p class="muted">La build viene eseguita da GitHub Actions. Al termine apri il workflow per scaricare l'artefatto.</p>
+      <a id="runlink" class="hidden" target="_blank" rel="noreferrer">Apri esecuzione GitHub Actions ↗</a>
+    </section>
+    <footer>RunPayload · SHARKSIT · MVP in sviluppo</footer>
+  </main>
+  <script src="app.js"></script>
+</body></html>
