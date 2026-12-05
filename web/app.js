@@ -30,10 +30,15 @@ $("#build").onclick=async()=>{
   if(!files.length||!token())return;
   $("#build").disabled=true;$("#runlink").classList.add("hidden");
   const job=crypto.randomUUID();
+  const branch="runpayload/"+job;
+  let branchCreated=false;
   try{
     const repository=await api("/repos/"+repo);
     if(!repository.private)throw new Error("Il repository di compilazione deve essere privato.");
     if(repository.default_branch!=="main")throw new Error("Il repository privato deve usare il branch main.");
+    const base=await api("/repos/"+repo+"/git/ref/heads/main");
+    await api("/repos/"+repo+"/git/refs","POST",{ref:"refs/heads/"+branch,sha:base.object.sha});
+    branchCreated=true;
     setStatus("Validazione e caricamento dei payload…",5);
     for(let i=0;i<files.length;i++){
       const f=files[i];
@@ -43,15 +48,17 @@ $("#build").onclick=async()=>{
       const bytes=new Uint8Array(await f.arrayBuffer());
       let binary="";const step=0x8000;for(let j=0;j<bytes.length;j+=step)binary+=String.fromCharCode(...bytes.subarray(j,j+step));
       const content=btoa(binary);
-      await api("/repos/"+repo+"/contents/incoming/"+job+"/"+String(i+1).padStart(3,"0")+"-"+f.name,"PUT",{message:"Upload RunPayload build "+job,content,branch:"main"});
+      await api("/repos/"+repo+"/contents/incoming/"+job+"/"+String(i+1).padStart(3,"0")+"-"+f.name,"PUT",{message:"Upload RunPayload build "+job,content,branch});
       setStatus("Caricamento "+(i+1)+"/"+files.length+"…",5+Math.round(65*(i+1)/files.length));
     }
-    await api("/repos/"+repo+"/actions/workflows/build.yml/dispatches","POST",{ref:"main",inputs:{job_id:job}});
+    await api("/repos/"+repo+"/actions/workflows/build.yml/dispatches","POST",{ref:branch,inputs:{job_id:job}});
     setStatus("Build avviata! GitHub Actions sta preparando il launcher.",75);
     const link="https://github.com/"+repo+"/actions";
     $("#runlink").href=link;$("#runlink").textContent="Apri GitHub Actions per seguire la build e scaricare l'artefatto ↗";$("#runlink").classList.remove("hidden");
-    setStatus("Workflow inviato correttamente. L'artefatto sarà disponibile al termine.",80);
-  }catch(e){setStatus("Errore: "+e.message,0);}
-  finally{render();}
+    setStatus("Workflow inviato correttamente. Il branch temporaneo verrà eliminato al termine.",80);
+  }catch(e){
+    if(branchCreated){try{await api("/repos/"+repo+"/git/refs/heads/"+branch,"DELETE");}catch(cleanupError){console.error("Cleanup branch failed",cleanupError);}}
+    setStatus("Errore: "+e.message,0);
+  }finally{render();}
 };
 render();
