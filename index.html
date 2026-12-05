@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10141d">
   <title>RunPayload – PS5 ELF Builder</title>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <main class="wrap">
@@ -31,13 +31,8 @@
 
     <section class="panel">
       <h2>2. Opzioni</h2>
-      <label class="check"><input id="no-debug" type="checkbox" disabled> NoDebug – Disattiva le notifiche debug (non ancora disponibile)</label>
-      <p class="muted">Personalizza le notifiche generate da RunPayload. Non modifica le notifiche interne dei singoli payload.</p>
-      <label for="start-message">Notifica iniziale</label>
-      <input id="start-message" type="text" maxlength="500" value="Inizio invio payload PS5" autocomplete="off">
-      <label for="end-message">Notifica finale</label>
-      <input id="end-message" type="text" maxlength="500" value="RunPayload: tutti i payload inviati" autocomplete="off">
-      <p class="muted">La notifica iniziale appare prima dell'invio del primo payload; quella finale dopo l'invio dell'ultimo.</p>
+      <label class="check"><input id="silent" type="checkbox" disabled> Silent – Silenzia le notifiche durante l'esecuzione dei payload (in test)</label>
+      <p class="muted">La modalità Silent non è ancora disponibile. Le notifiche generate dai singoli payload non sono ancora filtrate.</p>
     </section>
 
     <section class="panel">
@@ -51,6 +46,6 @@
 
     <footer>RunPayload · <a href="https://t.me/consiglieguide?utm_source=chatgpt.com" target="_blank" rel="noreferrer"><strong>@consiglieguide su Telegram ↗</strong></a> · MVP in sviluppo</footer>
   </main>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
