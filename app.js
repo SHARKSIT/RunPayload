@@ -48,6 +48,8 @@ function render() {
 
   $("#build").disabled = !files.length || building;
   $("#files").disabled = building;
+  $("#start-message").disabled = building;
+  $("#end-message").disabled = building;
 }
 
 function add(fileList) {
@@ -131,8 +133,23 @@ $("#build").addEventListener("click", async () => {
   setStatus("Controllo e caricamento dei payload…", 5);
 
   try {
+    const startMessage = $("#start-message").value.trim();
+    const endMessage = $("#end-message").value.trim();
+    const encoder = new TextEncoder();
+    if (!startMessage || !endMessage) {
+      throw new Error("Inserisci entrambe le notifiche personalizzate.");
+    }
+    if (encoder.encode(startMessage).length > 3000 || encoder.encode(endMessage).length > 3000) {
+      throw new Error("Ogni notifica può contenere al massimo 3000 byte UTF-8.");
+    }
+    if (/[\u0000-\u001f\u007f]/.test(startMessage) || /[\u0000-\u001f\u007f]/.test(endMessage)) {
+      throw new Error("Le notifiche non possono contenere caratteri di controllo o andare a capo.");
+    }
+
     const form = new FormData();
     files.forEach(file => form.append("files", file, file.name));
+    form.append("start_message", startMessage);
+    form.append("end_message", endMessage);
 
     const started = await requestJson("/build", { method: "POST", body: form });
     if (!started.job) throw new Error("Il servizio non ha restituito un ID di compilazione.");
