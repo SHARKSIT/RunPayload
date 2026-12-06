@@ -46,7 +46,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .bar span{display:block;width:0;height:100%;background:linear-gradient(90deg,#38bdf8,#0070d1);transition:width .25s}
 .hidden{display:none}
 #runlink[hidden]{display:none!important}
-#runlink{display:block;width:100%;margin-top:12px;padding:14px;border:1px solid #38bdf8;border-radius:10px;background:linear-gradient(110deg,#38bdf8,#0070d1);color:#07111f;text-decoration:none;font-weight:800;font-size:15px;text-align:center;box-shadow:0 5px 18px rgba(0,112,209,.18)}
+#runlink{display:block;width:100%;margin-top:12px;padding:14px;border:1px solid #4ade80;border-radius:10px;background:linear-gradient(110deg,#4ade80,#16a34a);color:#052e16;text-decoration:none;font-weight:800;font-size:15px;text-align:center;box-shadow:0 5px 18px rgba(34,197,94,.20)}
 footer{text-align:center;color:#64748b;font-size:12px;padding:18px}
 footer a{color:#38bdf8;text-decoration:none}
 @media(max-width:560px){.wrap{padding:24px 14px 40px}header{flex-wrap:wrap}.repo{margin-left:auto}.panel{padding:18px}}
