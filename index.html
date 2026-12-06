@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#020618">
   <title>RunPayload – PS5 ELF Builder</title>
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <main class="wrap">
@@ -26,7 +26,7 @@
         <input id="files" type="file" accept=".elf,application/octet-stream" multiple>
       </div>
       <ol id="items" class="items"></ol>
-      <p class="muted">The list order determines the order in which payloads are sent to the PS5. Use the arrows to rearrange them. Set the delay after each payload in milliseconds (0–60000). The delay is measured after the payload is sent, not after it finishes executing; the last payload has no following delay.</p>
+      <p class="muted">The list order determines the order in which payloads are sent to the PS5. Use the arrows to rearrange them. A separate Pause row appears between payloads. Set the delay in milliseconds (ms, 0–60000). The delay is measured after the preceding payload is sent, not after it finishes executing.</p>
     </section>
 
     <section class="panel">
@@ -46,6 +46,6 @@
 
     <footer>RunPayload · <a href="https://t.me/consiglieguide" target="_blank" rel="noreferrer"><strong>@consiglieguide</strong></a> ·</footer>
   </main>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
