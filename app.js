@@ -101,6 +101,7 @@ function render() {
 
   $("#build").disabled = !files.length || building;
   $("#files").disabled = building;
+  $("#nonotify").disabled = building;
 }
 
 function add(fileList) {
@@ -196,7 +197,7 @@ $("#build").addEventListener("click", async () => {
   try {
     const form = new FormData();
     files.forEach((item, index) => {
-      const uploadName = String(index).padStart(4, "0") + "-p" + item.pause + ".elf";
+      const uploadName = String(index).padStart(4, "0") + "-p" + item.pause + ($("#nonotify").checked ? "-nn" : "") + ".elf";
       form.append("files", item.file, uploadName);
     });
     // Legacy backend compatibility: launcher no longer displays these messages.
