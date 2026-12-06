@@ -15,12 +15,32 @@ function render() {
   $("#items").innerHTML = "";
   files.forEach((item, index) => {
     const li = document.createElement("li");
-    const name = document.createElement("span");
-    name.className = "name";
-    name.textContent = item.file.name + " · " + (item.file.size / 1024 / 1024).toFixed(2) + " MB";
+    li.className = "payload-card";
+
+    const number = document.createElement("span");
+    number.className = "payload-number";
+    number.textContent = String(index + 1).padStart(2, "0");
+
+    const details = document.createElement("div");
+    details.className = "payload-details";
+
+    const name = document.createElement("strong");
+    name.className = "payload-name";
+    name.textContent = item.file.name;
+
+    const meta = document.createElement("span");
+    meta.className = "payload-meta";
+    meta.textContent = "ELF payload · " + (item.file.size / 1024 / 1024).toFixed(2) + " MB";
+
+    details.append(name, meta);
+
+    const actions = document.createElement("div");
+    actions.className = "payload-actions";
 
     const up = document.createElement("button");
+    up.type = "button";
     up.textContent = "↑";
+    up.title = "Move payload up";
     up.disabled = index === 0 || building;
     up.onclick = () => {
       [files[index - 1], files[index]] = [files[index], files[index - 1]];
@@ -28,7 +48,9 @@ function render() {
     };
 
     const down = document.createElement("button");
+    down.type = "button";
     down.textContent = "↓";
+    down.title = "Move payload down";
     down.disabled = index === files.length - 1 || building;
     down.onclick = () => {
       [files[index + 1], files[index]] = [files[index], files[index + 1]];
@@ -36,16 +58,18 @@ function render() {
     };
 
     const remove = document.createElement("button");
+    remove.type = "button";
     remove.textContent = "×";
     remove.className = "remove";
+    remove.title = "Remove payload";
     remove.disabled = building;
     remove.onclick = () => {
       files.splice(index, 1);
       render();
     };
 
-    li.className = "payload-row";
-    li.append(name, up, down, remove);
+    actions.append(up, down, remove);
+    li.append(number, details, actions);
     $("#items").append(li);
 
     if (index < files.length - 1) {
@@ -53,7 +77,7 @@ function render() {
       pauseRow.className = "pause-row";
       const pauseTitle = document.createElement("span");
       pauseTitle.className = "pause-title";
-      pauseTitle.textContent = "Pause";
+      pauseTitle.textContent = "Pause between payloads";
       const pause = document.createElement("input");
       pause.type = "number";
       pause.min = "0";
