@@ -62,7 +62,9 @@ function render() {
       render();
     };
 
-    li.append(name, pauseWrap, up, down, remove);
+    li.append(name);
+    if (index < files.length - 1) li.append(pauseWrap);
+    li.append(up, down, remove);
     $("#items").append(li);
   });
 
