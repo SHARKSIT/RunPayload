@@ -19,24 +19,6 @@ function render() {
     name.className = "name";
     name.textContent = item.file.name + " · " + (item.file.size / 1024 / 1024).toFixed(2) + " MB";
 
-    const pauseWrap = document.createElement("label");
-    pauseWrap.className = "pause-control";
-    pauseWrap.textContent = "Pause";
-    const pause = document.createElement("input");
-    pause.type = "number";
-    pause.min = "0";
-    pause.max = String(MAX_PAUSE);
-    pause.step = "50";
-    pause.value = String(item.pause);
-    pause.title = "Delay after sending this payload, in milliseconds";
-    pause.disabled = building;
-    pause.addEventListener("change", () => {
-      const value = Number(pause.value);
-      item.pause = Number.isFinite(value) ? Math.min(MAX_PAUSE, Math.max(0, Math.round(value))) : DEFAULT_PAUSE;
-      pause.value = String(item.pause);
-    });
-    pauseWrap.append(pause);
-
     const up = document.createElement("button");
     up.textContent = "↑";
     up.disabled = index === 0 || building;
@@ -62,10 +44,35 @@ function render() {
       render();
     };
 
-    li.append(name);
-    if (index < files.length - 1) li.append(pauseWrap);
-    li.append(up, down, remove);
+    li.className = "payload-row";
+    li.append(name, up, down, remove);
     $("#items").append(li);
+
+    if (index < files.length - 1) {
+      const pauseRow = document.createElement("li");
+      pauseRow.className = "pause-row";
+      const pauseTitle = document.createElement("span");
+      pauseTitle.className = "pause-title";
+      pauseTitle.textContent = "Pause";
+      const pause = document.createElement("input");
+      pause.type = "number";
+      pause.min = "0";
+      pause.max = String(MAX_PAUSE);
+      pause.step = "50";
+      pause.value = String(item.pause);
+      pause.title = "Delay after payload " + (index + 1) + ", in milliseconds";
+      pause.disabled = building;
+      pause.addEventListener("change", () => {
+        const value = Number(pause.value);
+        item.pause = Number.isFinite(value) ? Math.min(MAX_PAUSE, Math.max(0, Math.round(value))) : DEFAULT_PAUSE;
+        pause.value = String(item.pause);
+      });
+      const unit = document.createElement("span");
+      unit.className = "pause-unit";
+      unit.textContent = "ms";
+      pauseRow.append(pauseTitle, pause, unit);
+      $("#items").append(pauseRow);
+    }
   });
 
   $("#build").disabled = !files.length || building;
