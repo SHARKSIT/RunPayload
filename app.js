@@ -235,3 +235,4 @@ $("#build").addEventListener("click", async () => {
 });
 
 render();
+refreshBuildCounter();
