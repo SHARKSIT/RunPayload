@@ -154,3 +154,17 @@ footer a:hover{color:#fff}
   .panel h2{font-size:15px;margin-bottom:15px}
   .drop{min-height:145px}
 }
+
+.pause-control{
+  display:flex!important;align-items:center;gap:6px;flex:0 0 auto;
+  margin:0!important;color:#8fa4c0!important;font-size:11px!important;
+}
+.pause-control input{
+  width:82px!important;padding:7px 8px!important;border-radius:7px!important;
+  font-size:12px!important;text-align:right;
+}
+@media(max-width:560px){
+  .items li{flex-wrap:wrap}
+  .items .name{flex-basis:100%}
+  .pause-control{margin-left:0!important}
+}
