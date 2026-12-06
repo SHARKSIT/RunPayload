@@ -1,6 +1,8 @@
 const $ = s => document.querySelector(s);
 const API = "https://runpayload-api.sharksit.workers.dev";
 const files = [];
+const DEFAULT_PAUSE = 250;
+const MAX_PAUSE = 60000;
 
 let building = false;
 
@@ -11,11 +13,29 @@ const setStatus = (message, percent) => {
 
 function render() {
   $("#items").innerHTML = "";
-  files.forEach((file, index) => {
+  files.forEach((item, index) => {
     const li = document.createElement("li");
     const name = document.createElement("span");
     name.className = "name";
-    name.textContent = file.name + " · " + (file.size / 1024 / 1024).toFixed(2) + " MB";
+    name.textContent = item.file.name + " · " + (item.file.size / 1024 / 1024).toFixed(2) + " MB";
+
+    const pauseWrap = document.createElement("label");
+    pauseWrap.className = "pause-control";
+    pauseWrap.textContent = "Pause";
+    const pause = document.createElement("input");
+    pause.type = "number";
+    pause.min = "0";
+    pause.max = String(MAX_PAUSE);
+    pause.step = "50";
+    pause.value = String(item.pause);
+    pause.title = "Delay after sending this payload, in milliseconds";
+    pause.disabled = building;
+    pause.addEventListener("change", () => {
+      const value = Number(pause.value);
+      item.pause = Number.isFinite(value) ? Math.min(MAX_PAUSE, Math.max(0, Math.round(value))) : DEFAULT_PAUSE;
+      pause.value = String(item.pause);
+    });
+    pauseWrap.append(pause);
 
     const up = document.createElement("button");
     up.textContent = "↑";
@@ -42,7 +62,7 @@ function render() {
       render();
     };
 
-    li.append(name, up, down, remove);
+    li.append(name, pauseWrap, up, down, remove);
     $("#items").append(li);
   });
 
@@ -53,8 +73,8 @@ function render() {
 function add(fileList) {
   for (const file of fileList) {
     if (!file.name.toLowerCase().endsWith(".elf")) continue;
-    if (!files.some(item => item.name === file.name && item.size === file.size)) {
-      files.push(file);
+    if (!files.some(item => item.file.name === file.name && item.file.size === file.size)) {
+      files.push({ file, pause: DEFAULT_PAUSE });
     }
   }
   render();
@@ -142,7 +162,10 @@ $("#build").addEventListener("click", async () => {
 
   try {
     const form = new FormData();
-    files.forEach(file => form.append("files", file, file.name));
+    files.forEach((item, index) => {
+      const uploadName = String(index).padStart(4, "0") + "-p" + item.pause + ".elf";
+      form.append("files", item.file, uploadName);
+    });
     // Legacy backend compatibility: launcher no longer displays these messages.
     form.append("start_message", "RunPayload");
     form.append("end_message", "RunPayload");
