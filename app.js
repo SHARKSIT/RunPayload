@@ -6,6 +6,21 @@ const MAX_PAUSE = 60000;
 
 let building = false;
 
+async function refreshBuildCounter() {
+  const counter = $("#build-count");
+  if (!counter) return;
+
+  try {
+    const stats = await requestJson("/stats");
+    if (!stats.configured) throw new Error("Counter not configured");
+    counter.textContent = new Intl.NumberFormat("en-US").format(stats.total);
+    counter.title = "Total successful RunPayload builds";
+  } catch {
+    counter.textContent = "Unavailable";
+    counter.title = "Build counter is temporarily unavailable";
+  }
+}
+
 const setStatus = (message, percent) => {
   $("#status").textContent = message;
   $("#progress").style.width = percent + "%";
@@ -45,6 +60,7 @@ function render() {
     up.onclick = () => {
       [files[index - 1], files[index]] = [files[index], files[index - 1]];
       render();
+refreshBuildCounter();
     };
 
     const down = document.createElement("button");
@@ -167,6 +183,7 @@ async function waitForBuild(job) {
       link.removeAttribute("target");
       link.hidden = false;
       setStatus("Done! Download the ZIP file: it contains RunPayload.elf.", 100);
+      await refreshBuildCounter();
       return;
     }
 
