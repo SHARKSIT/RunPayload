@@ -65,9 +65,19 @@ $("#files").addEventListener("change", event => {
   event.target.value = "";
 });
 
+$("#drop").addEventListener("dragenter", event => {
+  event.preventDefault();
+  if (!building) $("#drop").classList.add("dragover");
+});
 $("#drop").addEventListener("dragover", event => event.preventDefault());
+$("#drop").addEventListener("dragleave", event => {
+  if (!event.relatedTarget || !$("#drop").contains(event.relatedTarget)) {
+    $("#drop").classList.remove("dragover");
+  }
+});
 $("#drop").addEventListener("drop", event => {
   event.preventDefault();
+  $("#drop").classList.remove("dragover");
   if (!building) add(event.dataTransfer.files);
 });
 
