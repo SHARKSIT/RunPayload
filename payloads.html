@@ -20,8 +20,8 @@
     .section-heading:before{content:"";width:4px;height:20px;border-radius:4px;background:linear-gradient(180deg,#54a2ff,#3080ff);box-shadow:0 0 12px rgba(48,128,255,.35)}
     .section-intro{color:#91a5c1;font-size:12px;line-height:1.6;margin:0 0 16px}
     .payload-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-    .payload-card-guide{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid rgba(48,128,255,.34);border-radius:15px;background:linear-gradient(150deg,rgba(17,29,52,.98),rgba(7,16,34,.98));box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);transition:transform .18s,border-color .18s,box-shadow .18s}
-    .payload-card-guide:hover{transform:translateY(-3px);border-color:rgba(84,162,255,.78);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(48,128,255,.1)}
+    .payload-card-guide{color:inherit;text-decoration:none;cursor:pointer;position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid rgba(48,128,255,.34);border-radius:15px;background:linear-gradient(150deg,rgba(17,29,52,.98),rgba(7,16,34,.98));box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);transition:transform .18s,border-color .18s,box-shadow .18s}
+    .payload-card-guide:hover,.payload-card-guide:focus-visible{transform:translateY(-3px);border-color:rgba(84,162,255,.78);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(48,128,255,.1)}
     .payload-card-guide.primary{border-color:rgba(0,210,148,.38)}
     .payload-card-guide.primary:hover{border-color:rgba(0,210,148,.75)}
     .card-art{height:118px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,rgba(48,128,255,.3),transparent 65%),linear-gradient(135deg,#101f3c,#071329)}
@@ -85,44 +85,44 @@
       <h2 class="section-heading">Recommended Autoloader setup</h2>
       <p class="section-intro">Load these payloads in sequence. Keep the order shown for the standard setup.</p>
       <div class="payload-grid">
-        <article class="payload-card-guide primary">
+        <a class="payload-card-guide primary" href="https://github.com/EchoStretch/kstuff-ng/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/98502641?v=4" alt="EchoStretch GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">01</span><div><div class="card-title">kstuff-ng</div><div class="card-subtitle">Compatibility layer · load first</div></div></div>
           <p class="card-description">Provides the compatibility layer required by the following payloads. Place Kstuff at the beginning of the sequence.</p>
-          <a class="card-link" href="https://github.com/EchoStretch/kstuff-ng/releases/" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
-        </article>
-        <article class="payload-card-guide primary">
+          <span class="card-link">GitHub Releases ↗</span></div>
+        </a>
+        <a class="payload-card-guide primary" href="https://github.com/drakmor/ShadowMountPlus/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/1344732?v=4" alt="drakmor GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">02</span><div><div class="card-title">ShadowMountPlus</div><div class="card-subtitle">Game library and mount support</div></div></div>
           <p class="card-description">Load after Kstuff. Provides the ShadowMountPlus functionality and its related game-library features.</p>
-          <a class="card-link" href="https://github.com/drakmor/ShadowMountPlus/releases/" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
-        </article>
+          <span class="card-link">GitHub Releases ↗</span></div>
+        </a>
         <div class="or-divider" style="grid-column:1/-1">Or choose BackPork instead of ShadowMountPlus</div>
-        <article class="payload-card-guide">
+        <a class="payload-card-guide" href="https://github.com/BestPig/BackPork/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/363342?v=4" alt="BestPig GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">02 ALT</span><div><div class="card-title">BackPork</div><div class="card-subtitle">Alternative to ShadowMountPlus · PKG support</div></div></div>
-          <p class="card-description">Choose BackPork instead of ShadowMountPlus when you need its PKG-related functionality. Do not load both payloads together.</p>
-          <a class="card-link" href="https://github.com/BestPig/BackPork/releases/" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
-        </article>
+          <p class="card-description">Choose BackPork for a lighter setup if you only use PKG files. BackPork is embedded directly into each PKG, so no external BackPork folders are needed. It does not support folder-based emulators or formats other than PKG. Do not load BackPork and ShadowMountPlus together.</p>
+          <span class="card-link">GitHub Releases ↗</span></div>
+        </a>
         <div class="yellow-divider" style="grid-column:1/-1" aria-hidden="true"></div>
-        <article class="payload-card-guide">
+        <a class="payload-card-guide" href="https://github.com/drakmor/nanoDNS/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/1344732?v=4" alt="drakmor GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">03</span><div><div class="card-title">nanoDNS</div><div class="card-subtitle">DNS utility</div></div></div>
           <p class="card-description">Add nanoDNS after the main compatibility and mount payloads. <strong>To activate nanoDNS, set the PS5 primary DNS to <code>127.0.0.1</code></strong> in the console\u2019s network settings.</p>
-          <a class="card-link" href="https://github.com/drakmor/nanoDNS/releases/" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
-        </article>
-        <article class="payload-card-guide">
+          <span class="card-link">GitHub Releases ↗</span></div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/owendswang/ps5-web-browser-fullscreen/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/9076865?v=4" alt="owendswang GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">04</span><div><div class="card-title">PS5 Web Browser Fullscreen</div><div class="card-subtitle">Fullscreen browser</div></div></div>
           <p class="card-description">Adds the fullscreen browser experience. Place it after nanoDNS in the suggested sequence.</p>
-          <a class="card-link" href="https://github.com/owendswang/ps5-web-browser-fullscreen/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
-        </article>
-        <article class="payload-card-guide primary">
+          <span class="card-link">GitHub Releases ↗</span></div>
+        </a>
+        <a class="payload-card-guide primary" href="https://github.com/aydencharles/onionHEN/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/222953547?v=4" alt="aydencharles GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">05</span><div><div class="card-title">OnionHEN</div><div class="card-subtitle">Load last</div></div></div>
           <p class="card-description">Place OnionHEN at the end. Set a <strong>4000 ms pause immediately before OnionHEN</strong> in RunPayload.</p>
-          <a class="card-link" href="https://github.com/aydencharles/onionHEN/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
-        </article>
+          <span class="card-link">GitHub Releases ↗</span></div>
+        </a>
       </div>
       <div class="sequence-note"><span class="note-icon">ⓘ</span><div><strong>Suggested sequence:</strong> Kstuff → (ShadowMountPlus OR BackPork) → nanoDNS → PS5 Web Browser Fullscreen → OnionHEN. In RunPayload, set a <strong>4000 ms pause before OnionHEN</strong>. Choose only one between ShadowMountPlus and BackPork. Wait for the relevant PS5 system notifications before using the console.</div></div>
 
@@ -130,18 +130,18 @@
         <h2 class="section-heading">Alternative all-in-one payloads</h2>
         <p class="section-intro">Prefer a combined payload? Use one of these alternatives instead of loading the corresponding components separately. Do not add the same components twice.</p>
         <div class="payload-grid">
-          <article class="payload-card-guide">
+          <a class="payload-card-guide" href="https://github.com/SHARKSIT/RunGames-NG/releases" target="_blank" rel="noopener noreferrer">
             <div class="card-art"><img src="https://avatars.githubusercontent.com/u/97805351?v=4" alt="SHARKSIT GitHub avatar"></div>
             <div class="card-content"><div class="card-top"><span class="step">ALT 1</span><div><div class="card-title">RunGames-NG</div><div class="card-subtitle">Kstuff-NG + ShadowMountPlus</div></div></div>
             <p class="card-description">All-in-one alternative for launching games. Combines Kstuff-NG and ShadowMountPlus in a single ELF, with the NoNotify build. Use it instead of the separate Kstuff-NG and ShadowMountPlus payloads.</p>
-            <a class="card-link" href="https://github.com/SHARKSIT/RunGames-NG/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
-          </article>
-          <article class="payload-card-guide">
+            <span class="card-link">GitHub Releases ↗</span></div>
+          </a>
+          <a class="payload-card-guide" href="https://github.com/SHARKSIT/RunPKG-NG/releases" target="_blank" rel="noopener noreferrer">
             <div class="card-art"><img src="https://avatars.githubusercontent.com/u/97805351?v=4" alt="SHARKSIT GitHub avatar"></div>
             <div class="card-content"><div class="card-top"><span class="step">ALT 2</span><div><div class="card-title">RunPKG-NG</div><div class="card-subtitle">Kstuff-NG + BackPork</div></div></div>
             <p class="card-description">All-in-one alternative for compatible PS5 fPKG games. Combines Kstuff-NG and BackPork in a single ELF, with the NoNotify build. BackPork must be included in the game itself, not placed in <code>/data/homebrew/BackPork</code>. Use it instead of the separate Kstuff-NG and BackPork payloads.</p>
-            <a class="card-link" href="https://github.com/SHARKSIT/RunPKG-NG/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
-          </article>
+            <span class="card-link">GitHub Releases ↗</span></div>
+          </a>
         </div>
       </div>
 
@@ -150,36 +150,36 @@
       <h2 class="section-heading">Manual payloads · use when needed</h2>
       <p class="section-intro">These utilities are intended to be launched manually when you need their specific functions.</p>
       <div class="payload-grid">
-        <article class="payload-card-guide">
+        <a class="payload-card-guide" href="https://github.com/itsPLK/ps5-pkg-manager/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/209955039?v=4" alt="itsPLK GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">M1</span><div><div class="card-title">PS5 PKG Manager</div><div class="card-subtitle">Package management</div></div></div>
           <p class="card-description">A package manager utility for manual use.</p>
-          <a class="card-link" href="https://github.com/itsPLK/ps5-pkg-manager/releases/" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
-        </article>
-        <article class="payload-card-guide">
+          <span class="card-link">GitHub Releases ↗</span></div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/owendswang/ps5-web-file-manager/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/9076865?v=4" alt="owendswang GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">M2</span><div><div class="card-title">PS5 Web File Manager</div><div class="card-subtitle">File management</div></div></div>
           <p class="card-description">Access and manage files through the web interface when required.</p>
-          <a class="card-link" href="https://github.com/owendswang/ps5-web-file-manager" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></div>
-        </article>
-        <article class="payload-card-guide">
+          <span class="card-link">GitHub Repository ↗</span></div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/phantomptr/ps5upload/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/254021847?v=4" alt="phantomptr GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">M3</span><div><div class="card-title">PS5Upload</div><div class="card-subtitle">File transfer</div></div></div>
           <p class="card-description">A file transfer utility for occasional manual use.</p>
-          <a class="card-link" href="https://github.com/phantomptr/ps5upload" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></div>
-        </article>
-        <article class="payload-card-guide">
+          <span class="card-link">GitHub Repository ↗</span></div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/Pharaoh2k/ps5debug-NG/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://github.com/Pharaoh2k.png" alt="Pharaoh2k GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">M4</span><div><div class="card-title">PS5Debug-NG</div><div class="card-subtitle">PS5 debugger · TCP server</div></div></div>
           <p class="card-description">A userland debugger payload for inspecting processes, reading and writing memory, managing breakpoints and accessing kernel memory. Load manually with a compatible ELF loader.</p>
-          <a class="card-link" href="https://github.com/Pharaoh2k/ps5debug-NG/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
-        </article>
-        <article class="payload-card-guide">
+          <span class="card-link">GitHub Releases ↗</span></div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/illusionyy/ps-patch-system/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://github.com/illusionyy.png" alt="illusionyy GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">M5</span><div><div class="card-title">PS Patch System</div><div class="card-subtitle">PS4 / PS5 app patching</div></div></div>
           <p class="card-description">A patching system that applies user-made XML patches to applications and can patch shellcore for sandboxed access to user files. On PS5, send the Prospero patch-bundle loader payload, then manage patches through its local web interface.</p>
-          <a class="card-link" href="https://github.com/illusionyy/ps-patch-system" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></div>
-        </article>
+          <span class="card-link">GitHub Repository ↗</span></div>
+        </a>
       </div>
     </section>
 
