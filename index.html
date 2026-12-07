@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#020618">
   <title>RunPayload – PS5 ELF Builder</title>
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
   <main class="wrap">
@@ -26,8 +26,8 @@
         <input id="files" type="file" accept=".elf,application/octet-stream" multiple>
       </div>
       <ol id="items" class="items"></ol>
-      <p class="muted">The list order determines the order in which payloads are sent to the PS5. Use the arrows to rearrange them. A separate Pause row appears between payloads. Set the delay in milliseconds (ms, 0–60000). The delay is measured after the preceding payload is sent, not after it finishes executing.</p>
-      <p class="muted"><strong>Recommended payload order:</strong> place Kstuff first, ShadowMountPlus (or BackPork) second, and OnionHEN last. Set the pause immediately before OnionHEN to <strong>5000 ms</strong>.</p>
+      <p class="muted">The list order determines the order in which payloads are sent to the PS5. Use the arrows to rearrange them. A separate Pause row appears between payloads. Set the delay in milliseconds (ms, 0–5000). The delay is measured after the preceding payload is sent, not after it finishes executing.</p>
+      <p class="muted"><strong>Recommended payload order:</strong> place Kstuff first, ShadowMountPlus (or BackPork) second, and OnionHEN last. Set the pause immediately before OnionHEN to <strong>4000 ms</strong>.</p>
       <div class="notice startup-notice"><strong>Important:</strong> After sending the payloads, wait for the PS5 system toast notifications from <strong>ShadowMountPlus</strong> and <strong>OnionHEN</strong> (displayed on the right side of the screen) before using your PS5.</div>
     </section>
 
@@ -70,6 +70,6 @@
       <div class="version">Version 0.5</div>
     </footer>
   </main>
-  <script src="app.js?v=24"></script>
+  <script src="app.js?v=25"></script>
 </body>
 </html>
