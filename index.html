@@ -34,6 +34,9 @@
       <h2>2. Options</h2>
       <label class="check"><input id="nonotify" type="checkbox" checked> NoNotify</label>
       <p class="muted">Suppress debug notifications from supported payload builds. Native PS5 notifications remain enabled. Experimental: verified builds are patched; unknown builds are embedded unchanged. FTP Server still has a notification path under investigation and may continue to display a notification.</p>
+      <label for="end-message">Final PS5 notification</label>
+      <input id="end-message" type="text" maxlength="3000" value="RunPayload: invio completato" placeholder="e.g. PS5 di Pippo modificata con successo! 🐷">
+      <p class="muted">Displayed after RunPayload has successfully sent the last payload to the loader. It confirms the send operation, not that every payload has finished executing.</p>
     </section>
 
     <section class="panel">
@@ -54,6 +57,6 @@
       <div class="version">Version 0.4</div>
     </footer>
   </main>
-  <script src="app.js?v=21"></script>
+  <script src="app.js?v=22"></script>
 </body>
 </html>
