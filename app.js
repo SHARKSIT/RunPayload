@@ -26,6 +26,10 @@ const setStatus = (message, percent) => {
   $("#progress").style.width = percent + "%";
 };
 
+function syncNotificationOption() {
+  $("#end-message").disabled = building || !$("#end-notification-enabled").checked;
+}
+
 function render() {
   $("#items").innerHTML = "";
   files.forEach((item, index) => {
@@ -117,7 +121,8 @@ function render() {
   $("#build").disabled = !files.length || building;
   $("#files").disabled = building;
   $("#nonotify").disabled = building;
-  $("#end-message").disabled = building;
+  $("#end-notification-enabled").disabled = building;
+  syncNotificationOption();
 }
 
 function add(fileList) {
@@ -203,16 +208,19 @@ async function waitForBuild(job) {
   throw new Error("Maximum wait time exceeded. Check the build details.");
 }
 
+$("#end-notification-enabled").addEventListener("change", syncNotificationOption);
+
 $("#build").addEventListener("click", async () => {
   if (!files.length || building) return;
 
+  const notificationEnabled = $("#end-notification-enabled").checked;
   const endMessage = $("#end-message").value.trim();
-  if (!endMessage) {
+  if (notificationEnabled && !endMessage) {
     setStatus("Enter a final PS5 notification message.", 0);
     $("#end-message").focus();
     return;
   }
-  if (new TextEncoder().encode(endMessage).length > 3000) {
+  if (notificationEnabled && new TextEncoder().encode(endMessage).length > 3000) {
     setStatus("The final notification must not exceed 3000 UTF-8 bytes.", 0);
     $("#end-message").focus();
     return;
@@ -231,7 +239,8 @@ $("#build").addEventListener("click", async () => {
     });
     // The start message is retained for compatibility with the current Worker.
     form.append("start_message", "RunPayload");
-    form.append("end_message", endMessage);
+    form.append("end_message", notificationEnabled ? endMessage : "RunPayload");
+    form.append("end_notification_enabled", notificationEnabled ? "true" : "false");
 
     const started = await requestJson("/build", { method: "POST", body: form });
     if (!started.job) throw new Error("The service did not return a build ID.");
@@ -247,4 +256,5 @@ $("#build").addEventListener("click", async () => {
 });
 
 render();
+syncNotificationOption();
 refreshBuildCounter();
