@@ -234,7 +234,8 @@ $("#build").addEventListener("click", async () => {
   try {
     const form = new FormData();
     files.forEach((item, index) => {
-      const uploadName = String(index).padStart(4, "0") + "-p" + item.pause + ($("#nonotify").checked ? "-nn" : "") + ".elf";
+      const originalName = item.file.name.replace(/\\.elf$/i, "").replace(/[^a-zA-Z0-9._-]/g, "_").replace(/^\\.+/, "").slice(0, 100) || "Unknown_payload";
+      const uploadName = String(index).padStart(4, "0") + "-p" + item.pause + ($("#nonotify").checked ? "-nn" : "") + "-" + originalName + ".elf";
       form.append("files", item.file, uploadName);
     });
     // The start message is retained for compatibility with the current Worker.
