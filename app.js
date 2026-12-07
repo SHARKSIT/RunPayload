@@ -60,7 +60,6 @@ function render() {
     up.onclick = () => {
       [files[index - 1], files[index]] = [files[index], files[index - 1]];
       render();
-refreshBuildCounter();
     };
 
     const down = document.createElement("button");
@@ -118,6 +117,7 @@ refreshBuildCounter();
   $("#build").disabled = !files.length || building;
   $("#files").disabled = building;
   $("#nonotify").disabled = building;
+  $("#end-message").disabled = building;
 }
 
 function add(fileList) {
@@ -206,6 +206,18 @@ async function waitForBuild(job) {
 $("#build").addEventListener("click", async () => {
   if (!files.length || building) return;
 
+  const endMessage = $("#end-message").value.trim();
+  if (!endMessage) {
+    setStatus("Enter a final PS5 notification message.", 0);
+    $("#end-message").focus();
+    return;
+  }
+  if (new TextEncoder().encode(endMessage).length > 3000) {
+    setStatus("The final notification must not exceed 3000 UTF-8 bytes.", 0);
+    $("#end-message").focus();
+    return;
+  }
+
   building = true;
   $("#runlink").hidden = true;
   render();
@@ -217,9 +229,9 @@ $("#build").addEventListener("click", async () => {
       const uploadName = String(index).padStart(4, "0") + "-p" + item.pause + ($("#nonotify").checked ? "-nn" : "") + ".elf";
       form.append("files", item.file, uploadName);
     });
-    // Legacy backend compatibility: launcher no longer displays these messages.
+    // The start message is retained for compatibility with the current Worker.
     form.append("start_message", "RunPayload");
-    form.append("end_message", "RunPayload");
+    form.append("end_message", endMessage);
 
     const started = await requestJson("/build", { method: "POST", body: form });
     if (!started.job) throw new Error("The service did not return a build ID.");
