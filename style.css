@@ -294,3 +294,80 @@ footer a:hover{color:#fff}\nfooter .version{margin-top:7px;color:#52647f;font-si
   line-height:1.1;
   font-variant-numeric:tabular-nums;
 }
+
+
+/* Final notification option */
+.final-notification{
+  margin-top:19px;
+  padding:16px;
+  border:1px solid rgba(84,162,255,.28);
+  border-radius:13px;
+  background:linear-gradient(135deg,rgba(48,128,255,.09),rgba(8,15,32,.68));
+}
+.final-notification-toggle{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin:0;
+  cursor:pointer;
+}
+.final-notification-toggle>input{
+  flex:0 0 17px;
+  width:17px;
+  height:17px;
+  margin:2px 0 0;
+  accent-color:#3080ff;
+}
+.toggle-copy{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.toggle-copy strong{
+  color:#e8f2ff;
+  font-size:13px;
+  line-height:1.35;
+}
+.toggle-copy>span{
+  color:#91a7c3;
+  font-size:12px;
+  line-height:1.5;
+}
+.notification-editor{
+  margin:15px 0 0 29px;
+  padding-top:13px;
+  border-top:1px solid rgba(84,162,255,.16);
+}
+.notification-editor label{
+  margin:0 0 7px;
+  color:#cfe2ff;
+  font-size:12px;
+  font-weight:750;
+}
+.notification-editor input{
+  min-height:45px;
+  border-color:#365477!important;
+  background:rgba(2,8,23,.82)!important;
+  font-size:14px;
+}
+.notification-editor input:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+.field-hint,.notification-disclaimer{
+  margin:7px 0 0;
+  color:#8298b5;
+  font-size:11px;
+  line-height:1.5;
+}
+.notification-disclaimer{
+  margin:12px 0 0 29px;
+  color:#9aabc2;
+}
+.startup-notice{
+  margin-top:14px;
+}
+@media(max-width:560px){
+  .final-notification{padding:13px}
+  .notification-editor,.notification-disclaimer{margin-left:0}
+}
