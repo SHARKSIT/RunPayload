@@ -1,8 +1,6 @@
-# RunPayload
+# 🦈 RunPayload
 
 https://sharksit.github.io/RunPayload/
-
-![RunPayload logo](assets/runpayload-logo.webp)
 
 Web-based PS5 ELF payload bundler. It embeds each uploaded ELF unchanged in a single PS5 launcher and sends them sequentially to the local ELF loader at 127.0.0.1:9021.
 
