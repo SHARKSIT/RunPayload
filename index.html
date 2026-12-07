@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#020618">
   <title>RunPayload – PS5 ELF Builder</title>
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
   <main class="wrap">
@@ -28,16 +28,29 @@
       <ol id="items" class="items"></ol>
       <p class="muted">The list order determines the order in which payloads are sent to the PS5. Use the arrows to rearrange them. A separate Pause row appears between payloads. Set the delay in milliseconds (ms, 0–60000). The delay is measured after the preceding payload is sent, not after it finishes executing.</p>
       <p class="muted"><strong>Recommended payload order:</strong> place Kstuff first, ShadowMountPlus (or BackPork) second, and OnionHEN last. Set the pause immediately before OnionHEN to <strong>5000 ms</strong>.</p>
+      <div class="notice startup-notice"><strong>Important:</strong> After sending the payloads, wait for the PS5 system toast notifications from <strong>ShadowMountPlus</strong> and <strong>OnionHEN</strong> (displayed on the right side of the screen) before using your PS5.</div>
     </section>
 
     <section class="panel">
       <h2>2. Options</h2>
       <label class="check"><input id="nonotify" type="checkbox" checked> NoNotify</label>
-      <p class="muted">Suppress debug notifications from supported payload builds. Native PS5 notifications remain enabled. Experimental: verified builds are patched; unknown builds are embedded unchanged. FTP Server still has a notification path under investigation and may continue to display a notification.</p>
-      <label class="check"><input id="end-notification-enabled" type="checkbox"> Show a custom final PS5 notification</label>
-      <label for="end-message">Notification message</label>
-      <input id="end-message" type="text" maxlength="3000" value="RunPayload: invio completato" placeholder="e.g. PS5 di Pippo modificata con successo! 🐷" disabled>
-      <p class="muted">When enabled, it appears after RunPayload has successfully sent the last payload to the loader. It confirms the send operation, not that every payload has finished executing.</p>
+      <p class="muted">Suppress debug notifications from supported payload builds. Native PS5 system notifications remain enabled. Experimental: verified notification callsites are patched; unrecognized payloads are embedded unchanged and may still display notifications.</p>
+
+      <div class="final-notification">
+        <label class="final-notification-toggle" for="end-notification-enabled">
+          <input id="end-notification-enabled" type="checkbox">
+          <span class="toggle-copy">
+            <strong>Custom final PS5 notification</strong>
+            <span>Show your own message when RunPayload has sent the last payload to the loader.</span>
+          </span>
+        </label>
+        <div class="notification-editor">
+          <label for="end-message">Notification text</label>
+          <input id="end-message" type="text" maxlength="3000" value="Welcome to PS5 Jailbreak! 🦈" placeholder="Write your custom PS5 notification…" disabled>
+          <p class="field-hint">Example: “Welcome to PS5 Jailbreak! 🦈”</p>
+        </div>
+        <p class="notification-disclaimer">This confirms that the last payload was sent to the loader. It does not confirm that every payload has finished executing.</p>
+      </div>
     </section>
 
     <section class="panel">
@@ -55,9 +68,9 @@
         <strong id="build-count">Loading…</strong>
       </div>
       <div>RunPayload · <a href="https://t.me/consiglieguide" target="_blank" rel="noreferrer"><strong>@consiglieguide</strong></a></div>
-      <div class="version">Version 0.4</div>
+      <div class="version">Version 0.5</div>
     </footer>
   </main>
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>
