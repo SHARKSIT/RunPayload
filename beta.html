@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#020618">
+  <meta name="robots" content="noindex,nofollow">
+  <title>RunPayload BETA – PS5 ELF Builder</title>
+  <link rel="stylesheet" href="style.css?v=29">
+  <style>
+    .brand-mark{width:64px;height:64px;object-fit:contain;display:block}
+    header .brand{display:flex;align-items:center;gap:14px}
+    .beta-label{display:inline-block;margin-top:5px;padding:3px 8px;border:1px solid #d99a32;border-radius:6px;color:#f2b84b;font-size:12px;font-weight:700;letter-spacing:.08em}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <img class="brand-mark" src="assets/runpayload-logo.webp" alt="RunPayload shark ELF logo">
+        <div>
+          <h1>RunPayload</h1>
+          <p>Combine multiple PS5 payloads into a single ELF</p>
+          <span class="beta-label">BETA · TEST VERSION</span>
+        </div>
+      </div>
+      <a class="repo" href="https://t.me/consiglieguide" target="_blank" rel="noreferrer">Telegram ↗</a>
+    </header>
+
+    <p style="margin:0 0 16px 2px"><a class="repo" href="./payloads.html">Browse recommended PS5 payloads ↗</a></p>
+
+    <section class="panel">
+      <h2>1. ELF Payloads</h2>
+      <div id="drop" class="drop">
+        <strong>Drop ELF files here</strong>
+        <span>or select them from your device</span>
+        <input id="files" type="file" accept=".elf,application/octet-stream" multiple>
+      </div>
+      <ol id="items" class="items"></ol>
+      <p class="muted">The list order determines the order in which payloads are sent to the PS5. Use the arrows to rearrange them. A separate Pause row appears between payloads. Set the delay in milliseconds (ms, 0–5000). The delay is measured after the preceding payload is sent, not after it finishes executing.</p>
+      <p class="muted"><strong>Recommended payload order:</strong> place Kstuff first, ShadowMountPlus (or BackPork) second, and OnionHEN last. Set the pause immediately before OnionHEN to <strong>4000 ms</strong>.</p>
+    </section>
+
+    <section class="panel">
+      <h2>2. Options</h2>
+      <label class="check"><input id="nonotify" type="checkbox" checked> NoNotify</label>
+      <p class="muted">Suppress debug notifications from supported payload builds. Native PS5 system notifications remain enabled. Experimental: verified notification callsites are patched; unrecognized payloads are embedded unchanged and may still display notifications.</p>
+
+      <div class="final-notification">
+        <label class="final-notification-toggle" for="end-notification-enabled">
+          <input id="end-notification-enabled" type="checkbox">
+          <span class="toggle-copy">
+            <strong>Custom final PS5 notification</strong>
+            <span>Show your own message when RunPayload has sent the last payload to the loader.</span>
+          </span>
+        </label>
+        <div class="notification-editor">
+          <label for="end-message">Write your custom message</label>
+          <input id="end-message" type="text" maxlength="3000" placeholder="Welcome to PS5 Jailbreak by SHARKS 🦈" disabled>
+          <p class="field-hint"><strong>Important:</strong> After sending the payloads, wait for the PS5 system toast notifications from <strong>ShadowMountPlus</strong> and <strong>OnionHEN</strong> (displayed on the right side of the screen) before using your PS5.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Build</h2>
+      <button id="build" disabled>Build RunPayload.elf</button>
+      <p id="status" class="status">Add at least one ELF file to get started.</p>
+      <div class="bar"><span id="progress"></span></div>
+      <p class="muted">Generate your custom RunPayload.elf.</p>
+      <a id="runlink" hidden rel="noreferrer">Download RunPayload.elf (ZIP)</a>
+    </section>
+
+    <footer>
+      <div class="build-counter" aria-live="polite">
+        <span class="counter-label">RUNPAYLOADS CREATED</span>
+        <strong id="build-count">Loading…</strong>
+      </div>
+      <div>RunPayload · <a href="https://t.me/consiglieguide" target="_blank" rel="noreferrer"><strong>@consiglieguide</strong></a></div>
+      <div class="version">BETA</div>
+    </footer>
+  </main>
+  <script src="app.js?v=30"></script>
+</body>
+</html>
