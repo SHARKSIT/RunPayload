@@ -156,8 +156,32 @@ $("#drop").addEventListener("drop", event => {
   if (!building) add(event.dataTransfer.files);
 });
 
+async function fetchGetWithRetry(url, attempts = 4) {
+  let lastError;
+
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    try {
+      const response = await fetch(url);
+      if (![500, 502, 503, 504, 520, 522, 524].includes(response.status) || attempt === attempts - 1) {
+        return response;
+      }
+      lastError = new Error("Temporary service error (HTTP " + response.status + ").");
+    } catch (error) {
+      lastError = error;
+      if (attempt === attempts - 1) throw error;
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+  }
+
+  throw lastError || new Error("The service is temporarily unavailable.");
+}
+
 async function requestJson(path, options = {}) {
-  const response = await fetch(API + path, options);
+  const method = (options.method || "GET").toUpperCase();
+  const response = method === "GET"
+    ? await fetchGetWithRetry(API + path)
+    : await fetch(API + path, options);
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     throw new Error(data.error || "Service error (HTTP " + response.status + ").");
@@ -173,7 +197,7 @@ async function waitForBuild(job) {
 
     if (result.ready) {
       setStatus("Build completed! Retrieving RunPayload.elf…", 95);
-      const response = await fetch(API + "/download?job=" + encodeURIComponent(job));
+      const response = await fetchGetWithRetry(API + "/download?job=" + encodeURIComponent(job));
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
         throw new Error(error.error || "Unable to download the build artifact.");
