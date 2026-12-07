@@ -24,6 +24,8 @@
     .payload-card-guide:hover,.payload-card-guide:focus-visible{transform:translateY(-3px);border-color:rgba(84,162,255,.78);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(48,128,255,.1)}
     .payload-card-guide.primary{border-color:rgba(0,210,148,.38)}
     .payload-card-guide.primary:hover{border-color:rgba(0,210,148,.75)}
+    .payload-card-guide.mount-option{border-color:rgba(244,114,182,.55);box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035),0 0 16px rgba(236,72,153,.07)}
+    .payload-card-guide.mount-option:hover,.payload-card-guide.mount-option:focus-visible{border-color:rgba(244,114,182,.9);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(236,72,153,.16)}
     .card-art{height:118px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,rgba(48,128,255,.3),transparent 65%),linear-gradient(135deg,#101f3c,#071329)}
     .primary .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(0,210,148,.22),transparent 65%),linear-gradient(135deg,#102b36,#071329)}
     .card-art:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.045) 50%,transparent 75%);pointer-events:none}
@@ -91,14 +93,14 @@
           <p class="card-description">Provides the compatibility layer required by the following payloads. Place Kstuff at the beginning of the sequence.</p>
           </div>
         </a>
-        <a class="payload-card-guide primary" href="https://github.com/drakmor/ShadowMountPlus/releases" target="_blank" rel="noopener noreferrer">
+        <a class="payload-card-guide mount-option" href="https://github.com/drakmor/ShadowMountPlus/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/1344732?v=4" alt="drakmor GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">02</span><div><div class="card-title">ShadowMountPlus</div><div class="card-subtitle">Game library and mount support</div></div></div>
           <p class="card-description">Load after Kstuff. Provides the ShadowMountPlus functionality and its related game-library features.</p>
           </div>
         </a>
         <div class="or-divider" style="grid-column:1/-1">Or choose BackPork instead of ShadowMountPlus</div>
-        <a class="payload-card-guide" href="https://github.com/BestPig/BackPork/releases" target="_blank" rel="noopener noreferrer">
+        <a class="payload-card-guide mount-option" href="https://github.com/BestPig/BackPork/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/363342?v=4" alt="BestPig GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">02 ALT</span><div><div class="card-title">BackPork</div><div class="card-subtitle">Alternative to ShadowMountPlus · PKG support</div></div></div>
           <p class="card-description">Choose BackPork for a lighter setup if you only use PKG files. BackPork is embedded directly into each PKG, so no external BackPork folders are needed. It does not support folder-based emulators or formats other than PKG. Do not load BackPork and ShadowMountPlus together.</p>
