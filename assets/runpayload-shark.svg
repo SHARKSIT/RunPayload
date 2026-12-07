@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" role="img" aria-labelledby="title">
+<title id="title">RunPayload shark ELF logo</title>
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset=".48" stop-color="#83b9f4"/><stop offset="1" stop-color="#24528e"/></linearGradient>
+ <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#54c8ff"/><stop offset="1" stop-color="#1763d8"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M12 72C30 29 76 12 128 27l28-16-9 29c15 12 23 27 22 42-1 26-30 43-67 43H49L25 139l7-31C18 99 10 87 12 72Z" fill="#07162d" stroke="#168cff" stroke-width="3" filter="url(#glow)"/>
+<path d="M24 72c17-30 58-43 99-31 16 5 29 15 36 29-19-9-33-10-49-5-17 5-30 16-43 28-15 13-29 17-44 13-12-3-18-15- - - 0Z" fill="url(#body)"/>
+<path d="M62 43 82 12l16 31M112 39l34-24-9 39" fill="url(#fin)" stroke="#07162d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M39 79c25-25 62-34 95-18 10 5 17 12 22 22-18-8-35-7-51 1-17 8-29 22-47 27-16 5-30 0-35-10-4-8 2-16 16-22Z" fill="url(#body)" stroke="#d9edff" stroke-width="1.5"/>
+<path d="M104 63c17-8 34-7 51 1-10 2-18 6-24 13-8-4-17-7-27-6Z" fill="#07162d"/>
+<circle cx="137" cy="58" r="3.5" fill="#48dcff" filter="url(#glow)"/>
+<path d="M105 83c14-8 28-8 43-1l-14 17c-9-2-18-6-29-16Z" fill="#07162d"/>
+<path d="M113 82l8 3-5 7m5-10 8 3-5 8m5-10 8 3-5 8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M39 103c18 9 40 4 57-8l15 18-34 17-38-2 12-15Z" fill="#153d70" stroke="#49baff" stroke-width="2"/>
+<rect x="65" y="91" width="38" height="38" rx="5" fill="#f7fbff" stroke="#168cff" stroke-width="3" transform="rotate(-8 84 110)"/>
+<path d="M75 103h17v17H75z" fill="#0b1c36" transform="rotate(-8 84 110)"/>
+<text x="84" y="115" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="900" fill="#fff" transform="rotate(-8 84 110)">ELF</text>
+</svg>
