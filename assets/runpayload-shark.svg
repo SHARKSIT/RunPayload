@@ -6,7 +6,7 @@
  <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <path d="M12 72C30 29 76 12 128 27l28-16-9 29c15 12 23 27 22 42-1 26-30 43-67 43H49L25 139l7-31C18 99 10 87 12 72Z" fill="#07162d" stroke="#168cff" stroke-width="3" filter="url(#glow)"/>
-<path d="M24 72c17-30 58-43 99-31 16 5 29 15 36 29-19-9-33-10-49-5-17 5-30 16-43 28-15 13-29 17-44 13-12-3-18-15- - - 0Z" fill="url(#body)"/>
+<path d="M24 72c17-30 58-43 99-31 16 5 29 15 36 29-19-9-33-10-49-5-17 5-30 16-43 28-15 13-29 17-44 13-12-3-18-15 1-34Z" fill="url(#body)"/>
 <path d="M62 43 82 12l16 31M112 39l34-24-9 39" fill="url(#fin)" stroke="#07162d" stroke-width="4" stroke-linejoin="round"/>
 <path d="M39 79c25-25 62-34 95-18 10 5 17 12 22 22-18-8-35-7-51 1-17 8-29 22-47 27-16 5-30 0-35-10-4-8 2-16 16-22Z" fill="url(#body)" stroke="#d9edff" stroke-width="1.5"/>
 <path d="M104 63c17-8 34-7 51 1-10 2-18 6-24 13-8-4-17-7-27-6Z" fill="#07162d"/>
