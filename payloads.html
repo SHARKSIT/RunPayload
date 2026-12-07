@@ -40,6 +40,8 @@
     .card-link:hover{border-color:#54a2ff;background:rgba(48,128,255,.23);color:#fff}
     .primary .card-link{border-color:rgba(0,210,148,.42);background:rgba(0,210,148,.1);color:#76eac5}
     .primary .card-link:hover{border-color:#00d294;background:rgba(0,210,148,.18);color:#d5fff2}
+    .or-divider{display:flex;align-items:center;gap:12px;margin:1px 0;color:#f5d875;font-size:10px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase}
+    .or-divider:before,.or-divider:after{content:"";height:1px;flex:1;background:rgba(250,204,21,.24)}
     .sequence-note{display:flex;gap:12px;align-items:flex-start;margin-top:17px;padding:15px 16px;border:1px solid rgba(84,162,255,.24);border-radius:12px;background:linear-gradient(110deg,rgba(48,128,255,.1),rgba(8,18,38,.5));color:#a9bdd7;font-size:12px;line-height:1.7}
     .sequence-note .note-icon{flex:0 0 auto;color:#83baff;font-size:17px}
     .sequence-note strong{color:#e1efff}
@@ -94,6 +96,13 @@
           <p class="card-description">Load after Kstuff. Provides the ShadowMountPlus functionality and its related game-library features.</p>
           <a class="card-link" href="https://github.com/drakmor/ShadowMountPlus/releases/" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
         </article>
+        <div class="or-divider" style="grid-column:1/-1">Or choose BackPork instead of ShadowMountPlus</div>
+        <article class="payload-card-guide">
+          <div class="card-art"><img src="https://github.com/BestPig.png" alt="BestPig GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">02 ALT</span><div><div class="card-title">BackPork</div><div class="card-subtitle">Alternative to ShadowMountPlus · PKG support</div></div></div>
+          <p class="card-description">Choose BackPork instead of ShadowMountPlus when you need its PKG-related functionality. Do not load both payloads together.</p>
+          <a class="card-link" href="https://github.com/BestPig/BackPork/releases/" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
+        </article>
         <article class="payload-card-guide">
           <div class="card-art"><img src="https://github.com/drakmor.png" alt="drakmor GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">03</span><div><div class="card-title">nanoDNS</div><div class="card-subtitle">DNS utility</div></div></div>
@@ -113,7 +122,7 @@
           <a class="card-link" href="https://github.com/aydencharles/onionHEN/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
         </article>
       </div>
-      <div class="sequence-note"><span class="note-icon">ⓘ</span><div><strong>Suggested sequence:</strong> Kstuff → ShadowMountPlus → nanoDNS → PS5 Web Browser Fullscreen → OnionHEN. In RunPayload, set a <strong>4000 ms pause before OnionHEN</strong>. Wait for the relevant PS5 system notifications before using the console.</div></div>
+      <div class="sequence-note"><span class="note-icon">ⓘ</span><div><strong>Suggested sequence:</strong> Kstuff → (ShadowMountPlus OR BackPork) → nanoDNS → PS5 Web Browser Fullscreen → OnionHEN. In RunPayload, set a <strong>4000 ms pause before OnionHEN</strong>. Choose only one between ShadowMountPlus and BackPork. Wait for the relevant PS5 system notifications before using the console.</div></div>
 
       <div class="guide-section">
         <h2 class="section-heading">Alternative all-in-one payloads</h2>
@@ -134,15 +143,32 @@
         </div>
       </div>
 
-      <div class="optional-wrap">
-        <h3 class="optional-head">Additional payload <span>Optional · PKG use only</span></h3>
-        <div class="payload-card-guide optional-card">
-          <div class="card-art"><img src="https://github.com/BestPig.png" alt="BestPig GitHub avatar"></div>
-          <div class="card-content"><div class="card-top"><span class="step">＋</span><div><div class="card-title">BackPork</div><div class="card-subtitle">For users who need PKG support</div></div></div>
-          <p class="card-description">Include BackPork only if you need its PKG-related functionality. It is not part of the standard Autoloader sequence.</p>
-          <a class="card-link" href="https://github.com/BestPig/BackPork/releases/" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
-        </div>
+
+    <section class="guide-section">
+      <h2 class="section-heading">Manual payloads · use when needed</h2>
+      <p class="section-intro">These utilities are intended to be launched manually when you need their specific functions.</p>
+      <div class="payload-grid">
+        <article class="payload-card-guide">
+          <div class="card-art"><div class="art-symbol">PKG</div></div>
+          <div class="card-content"><div class="card-top"><span class="step">M1</span><div><div class="card-title">PS5 PKG Manager</div><div class="card-subtitle">Package management</div></div></div>
+          <p class="card-description">A package manager utility for manual use.</p>
+          <a class="card-link" href="https://github.com/itsPLK/ps5-pkg-manager/releases/" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>
+        </article>
+        <article class="payload-card-guide">
+          <div class="card-art"><div class="art-symbol">FM</div></div>
+          <div class="card-content"><div class="card-top"><span class="step">M2</span><div><div class="card-title">PS5 Web File Manager</div><div class="card-subtitle">File management</div></div></div>
+          <p class="card-description">Access and manage files through the web interface when required.</p>
+          <a class="card-link" href="https://github.com/owendswang/ps5-web-file-manager" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></div>
+        </article>
+        <article class="payload-card-guide">
+          <div class="card-art"><div class="art-symbol">UP</div></div>
+          <div class="card-content"><div class="card-top"><span class="step">M3</span><div><div class="card-title">PS5Upload</div><div class="card-subtitle">File transfer</div></div></div>
+          <p class="card-description">A file transfer utility for occasional manual use.</p>
+          <a class="card-link" href="https://github.com/phantomptr/ps5upload" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></div>
+        </article>
       </div>
+    </section>
+
     </section>
 
     <footer class="guide-footer">
