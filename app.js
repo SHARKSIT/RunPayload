@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const API = "https://runpayload-api.sharksit.workers.dev";
 const files = [];
 const DEFAULT_PAUSE = 250;
-const MAX_PAUSE = 60000;
+const MAX_PAUSE = 5000;
 
 let building = false;
 
