@@ -26,6 +26,10 @@
     .payload-card-guide.primary:hover{border-color:rgba(0,210,148,.75)}
     .payload-card-guide.mount-option{border-color:rgba(244,114,182,.55);box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035),0 0 16px rgba(236,72,153,.07)}
     .payload-card-guide.mount-option:hover,.payload-card-guide.mount-option:focus-visible{border-color:rgba(244,114,182,.9);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(236,72,153,.16)}
+    .payload-card-guide.all-in-one{border-color:rgba(125,211,252,.58);box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035),0 0 16px rgba(56,189,248,.08)}
+    .payload-card-guide.all-in-one:hover,.payload-card-guide.all-in-one:focus-visible{border-color:rgba(125,211,252,.95);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(56,189,248,.18)}
+    .all-in-one .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(56,189,248,.3),transparent 65%),linear-gradient(135deg,#102b45,#071329)}
+    .all-in-one .step{border-color:rgba(125,211,252,.5);background:rgba(56,189,248,.14);color:#bae6fd}
     .card-art{height:118px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,rgba(48,128,255,.3),transparent 65%),linear-gradient(135deg,#101f3c,#071329)}
     .primary .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(0,210,148,.22),transparent 65%),linear-gradient(135deg,#102b36,#071329)}
     .card-art:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.045) 50%,transparent 75%);pointer-events:none}
@@ -132,13 +136,13 @@
         <h2 class="section-heading">Alternative all-in-one payloads</h2>
         <p class="section-intro">Prefer a combined payload? Use one of these alternatives instead of loading the corresponding components separately. Do not add the same components twice.</p>
         <div class="payload-grid">
-          <a class="payload-card-guide" href="https://github.com/SHARKSIT/RunGames-NG/releases" target="_blank" rel="noopener noreferrer">
+          <a class="payload-card-guide all-in-one" href="https://github.com/SHARKSIT/RunGames-NG/releases" target="_blank" rel="noopener noreferrer">
             <div class="card-art"><img src="https://avatars.githubusercontent.com/u/97805351?v=4" alt="SHARKSIT GitHub avatar"></div>
             <div class="card-content"><div class="card-top"><span class="step">ALT 1</span><div><div class="card-title">RunGames-NG</div><div class="card-subtitle">Kstuff-NG + ShadowMountPlus</div></div></div>
             <p class="card-description">All-in-one alternative for launching games. Combines Kstuff-NG and ShadowMountPlus in a single ELF, with the NoNotify build. Use it instead of the separate Kstuff-NG and ShadowMountPlus payloads.</p>
             </div>
           </a>
-          <a class="payload-card-guide" href="https://github.com/SHARKSIT/RunPKG-NG/releases" target="_blank" rel="noopener noreferrer">
+          <a class="payload-card-guide all-in-one" href="https://github.com/SHARKSIT/RunPKG-NG/releases" target="_blank" rel="noopener noreferrer">
             <div class="card-art"><img src="https://avatars.githubusercontent.com/u/97805351?v=4" alt="SHARKSIT GitHub avatar"></div>
             <div class="card-content"><div class="card-top"><span class="step">ALT 2</span><div><div class="card-title">RunPKG-NG</div><div class="card-subtitle">Kstuff-NG + BackPork</div></div></div>
             <p class="card-description">All-in-one alternative for compatible PS5 fPKG games. Combines Kstuff-NG and BackPork in a single ELF, with the NoNotify build. BackPork must be included in the game itself, not placed in <code>/data/homebrew/BackPork</code>. Use it instead of the separate Kstuff-NG and BackPork payloads.</p>
