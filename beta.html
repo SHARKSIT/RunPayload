@@ -44,7 +44,7 @@
     <section class="panel">
       <h2>2. Options</h2>
       <label class="check"><input id="nonotify" type="checkbox" checked> NoNotify</label>
-      <p class="muted">Suppress debug notifications from supported payload builds. Native PS5 system notifications remain enabled. Experimental: verified notification callsites are patched; unrecognized payloads are embedded unchanged and may still display notifications.</p>
+      <p class="muted"><strong>Experimental JavaScript NoNotify engine.</strong> Tests direct calls, tail jumps and embedded ELF images. Indirect references and direct notification-device access are reported but not patched. A NOT VERIFIED result means notifications may remain. Test on your PS5 before relying on it.</p>
 
       <div class="final-notification">
         <label class="final-notification-toggle" for="end-notification-enabled">
@@ -80,6 +80,6 @@
       <div class="version">BETA</div>
     </footer>
   </main>
-  <script src="app.js?v=30"></script>
+  <script src="beta-app.js?v=1"></script>
 </body>
 </html>
