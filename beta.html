@@ -50,7 +50,7 @@
           <input id="nonotify" type="checkbox" checked>
           <span class="toggle-copy">
             <strong>NoNotify</strong>
-            <span>Suppresses debug notifications in supported payloads. Native PS5 system notifications remain enabled. Unsupported payloads may still display notifications.</span>
+            <span>Experimental NoNotify-JS: scans each uploaded ELF and its embedded ELF images, then patches verified direct calls and tail jumps to sceKernelSendNotificationRequest. Indirect function-pointer references and direct /dev/notification writes are detected but not patched; those payloads are marked NOT VERIFIED and may still show notifications. Native PS5 notifications are not globally blocked. Bootstrapper delays (including sceKernelUsleep where used) are left untouched; the optional custom final notification below is separate and remains available when explicitly enabled.</span>
           </span>
         </label>
       </div>
@@ -91,6 +91,6 @@
       <div class="version">BETA</div>
     </footer>
   </main>
-  <script src="beta-app.js?v=2"></script>
+  <script src="beta-app.js?v=3"></script>
 </body>
 </html>
