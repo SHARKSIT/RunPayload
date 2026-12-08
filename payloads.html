@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#020618">
+  <meta name="description" content="Recommended PS5 payloads for RunPayload and Autoloader, with the suggested loading order.">
+  <meta property="og:title" content="PS5 Payload Guide">
+  <meta property="og:description" content="Recommended PS5 payloads for RunPayload and Autoloader, with the suggested loading order.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PS5 Payload Guide">
+  <meta name="twitter:description" content="Recommended PS5 payloads for RunPayload and Autoloader, with the suggested loading order.">
+  <title>PS5 Payload Guide</title>
+  <link rel="stylesheet" href="style.css?v=28">
+  <style>
+    .guide-wrap{width:min(100% - 32px,1040px);margin:0 auto;padding:38px 0 54px}
+    .guide-header{display:flex;align-items:center;gap:15px;margin:0 0 30px;padding:0 2px 23px;border-bottom:1px solid rgba(84,162,255,.17)}
+    .guide-header .mark{width:54px;height:54px;flex:0 0 54px}
+    .guide-header .repo{margin-left:auto}
+    .eyebrow{color:#69b7ff;font-size:10px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 7px}
+    .hero-title{font-size:clamp(26px,5vw,36px);line-height:1.1;letter-spacing:-.9px;margin:0;color:#f8fafc;font-weight:850}
+    .hero-copy{max-width:680px;color:#9aadc7;font-size:13px;line-height:1.65;margin:9px 0 0}
+    .guide-section{margin:27px 0}
+    .section-heading{display:flex;align-items:center;gap:11px;margin:0 0 8px;color:#f8fafc;font-size:18px;font-weight:800}
+    .section-heading:before{content:"";width:4px;height:20px;border-radius:4px;background:linear-gradient(180deg,#54a2ff,#3080ff);box-shadow:0 0 12px rgba(48,128,255,.35)}
+    .section-intro{color:#91a5c1;font-size:12px;line-height:1.6;margin:0 0 16px}
+    .payload-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .payload-card-guide{color:inherit;text-decoration:none;cursor:pointer;position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid rgba(48,128,255,.34);border-radius:15px;background:linear-gradient(150deg,rgba(17,29,52,.98),rgba(7,16,34,.98));box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);transition:transform .18s,border-color .18s,box-shadow .18s}
+    .payload-card-guide:hover,.payload-card-guide:focus-visible{transform:translateY(-3px);border-color:rgba(84,162,255,.78);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(48,128,255,.1)}
+    .payload-card-guide.primary{border-color:rgba(0,210,148,.38)}
+    .payload-card-guide.primary:hover{border-color:rgba(0,210,148,.75)}
+    .payload-card-guide.mount-option{border-color:rgba(250,204,21,.58);background:linear-gradient(150deg,rgba(74,57,20,.62),rgba(17,16,36,.98));box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045),0 0 16px rgba(250,204,21,.1)}
+    .mount-option .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(250,204,21,.28),transparent 65%),linear-gradient(135deg,#332b16,#111329)}
+    .mount-option .step{border-color:rgba(250,204,21,.52);background:rgba(234,179,8,.14);color:#f5d875}
+    .payload-card-guide.mount-option:hover,.payload-card-guide.mount-option:focus-visible{border-color:rgba(250,204,21,.9);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(234,179,8,.16)}
+    .payload-card-guide.hen-option{border-color:rgba(192,132,252,.62);background:linear-gradient(150deg,rgba(57,30,85,.72),rgba(12,16,38,.98));box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045),0 0 16px rgba(168,85,247,.12)}
+    .payload-card-guide.hen-option:hover,.payload-card-guide.hen-option:focus-visible{border-color:rgba(216,180,254,.95);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(168,85,247,.2)}
+    .hen-option .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(168,85,247,.32),transparent 65%),linear-gradient(135deg,#302047,#071329)}
+    .hen-option .step{border-color:rgba(192,132,252,.55);background:rgba(168,85,247,.16);color:#e9d5ff}
+    .payload-card-guide.all-in-one{border-color:rgba(125,211,252,.58);background:linear-gradient(150deg,rgba(18,55,78,.68),rgba(8,21,40,.98));box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045),0 0 16px rgba(56,189,248,.12)}
+    .payload-card-guide.all-in-one:hover,.payload-card-guide.all-in-one:focus-visible{border-color:rgba(125,211,252,.95);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(56,189,248,.18)}
+    .all-in-one .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(56,189,248,.3),transparent 65%),linear-gradient(135deg,#102b45,#071329)}
+    .all-in-one .step{border-color:rgba(125,211,252,.5);background:rgba(56,189,248,.14);color:#bae6fd}
+    .card-art{height:118px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,rgba(48,128,255,.3),transparent 65%),linear-gradient(135deg,#101f3c,#071329)}
+    .primary .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(0,210,148,.22),transparent 65%),linear-gradient(135deg,#102b36,#071329)}
+    .card-art:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.045) 50%,transparent 75%);pointer-events:none}
+    .card-art img{width:68px;height:68px;object-fit:cover;border-radius:17px;border:1px solid rgba(255,255,255,.17);box-shadow:0 8px 25px rgba(0,0,0,.35);background:#0b1730}
+    .card-art .art-symbol{display:grid;place-items:center;width:68px;height:68px;border:1px solid rgba(137,190,255,.35);border-radius:18px;background:linear-gradient(145deg,rgba(48,128,255,.28),rgba(8,18,38,.85));color:#b9d8ff;font-size:27px;font-weight:900;letter-spacing:-1px;box-shadow:0 8px 25px rgba(0,0,0,.35)}
+    .card-content{display:flex;flex:1;flex-direction:column;padding:15px 16px 16px}
+    .card-top{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+    .step{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border:1px solid rgba(84,162,255,.4);border-radius:9px;background:rgba(48,128,255,.14);color:#9ac8ff;font-size:12px;font-weight:900}
+    .primary .step{border-color:rgba(0,210,148,.4);background:rgba(0,210,148,.1);color:#6ee7c0}
+    .card-title{min-width:0;color:#f1f7ff;font-size:14px;font-weight:850;line-height:1.3;overflow-wrap:anywhere}
+    .card-subtitle{color:#8fa4c0;font-size:10px;margin-top:3px}
+    .card-description{color:#aebed3;font-size:12px;line-height:1.6;margin:2px 0 15px}
+    .browser-access{margin:-5px 0 14px;padding:8px 10px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:transparent;color:#9db6d5;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+    .browser-access strong{color:#b9d8ff;font-weight:800}
+    .browser-access code{color:#d7e9ff;font-size:11px}
+    .card-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;align-self:flex-start;margin-top:auto;padding:9px 12px;border:1px solid rgba(84,162,255,.42);border-radius:9px;background:rgba(48,128,255,.12);color:#a9ceff;text-decoration:none;font-size:11px;font-weight:800;transition:.18s ease}
+    .card-link:hover{border-color:#54a2ff;background:rgba(48,128,255,.23);color:#fff}
+    .primary .card-link{border-color:rgba(0,210,148,.42);background:rgba(0,210,148,.1);color:#76eac5}
+    .primary .card-link:hover{border-color:#00d294;background:rgba(0,210,148,.18);color:#d5fff2}
+    .or-divider.hen-divider{color:#d8b4fe}
+    .or-divider.hen-divider:before,.or-divider.hen-divider:after{background:rgba(192,132,252,.48)}
+    .or-divider{display:flex;align-items:center;gap:12px;margin:1px 0;color:#f5d875;font-size:10px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase}
+    .or-divider:before,.or-divider:after{content:"";height:1px;flex:1;background:rgba(250,204,21,.24)}
+    .yellow-divider{height:1px;margin:3px 0 8px;background:linear-gradient(90deg,transparent 0%,rgba(250,204,21,.12) 8%,rgba(250,204,21,.62) 50%,rgba(250,204,21,.12) 92%,transparent 100%);box-shadow:0 0 9px rgba(250,204,21,.12)}
+    .sequence-note{display:flex;gap:12px;align-items:flex-start;margin-top:17px;padding:15px 16px;border:1px solid rgba(84,162,255,.24);border-radius:12px;background:linear-gradient(110deg,rgba(48,128,255,.1),rgba(8,18,38,.5));color:#a9bdd7;font-size:12px;line-height:1.7}
+    .sequence-note .note-icon{flex:0 0 auto;color:#83baff;font-size:17px}
+    .sequence-note strong{color:#e1efff}
+    .optional-wrap{margin-top:24px;padding:18px;border:1px solid rgba(250,204,21,.27);border-radius:15px;background:linear-gradient(130deg,rgba(234,179,8,.055),rgba(8,18,38,.72))}
+    .optional-head{display:flex;align-items:center;gap:9px;margin:0 0 13px;color:#f5d875;font-size:13px;font-weight:850}
+    .optional-head span{display:inline-flex;padding:4px 8px;border:1px solid rgba(250,204,21,.3);border-radius:6px;background:rgba(234,179,8,.08);font-size:9px;letter-spacing:.7px;text-transform:uppercase}
+    .optional-card{max-width:calc(33.333% - 10px)}
+    .optional-card .card-art{height:100px}
+    .optional-card .card-art img{width:58px;height:58px;border-radius:15px}
+    .guide-footer{margin-top:32px;padding-top:19px;border-top:1px solid rgba(84,162,255,.14);text-align:center;color:#71839e;font-size:11px}
+    .guide-footer a{color:#8abaff;text-decoration:none}
+    @media(max-width:760px){.payload-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.optional-card{max-width:calc(50% - 8px)}}
+    @media(max-width:560px){
+      .guide-wrap{width:min(100% - 24px,1040px);padding:25px 0 36px}
+      .guide-header{gap:11px;padding-bottom:18px}
+      .guide-header .mark{width:44px;height:44px;flex-basis:44px;border-radius:13px}
+      .guide-header .repo{font-size:11px;padding:8px 9px}
+      .payload-grid{grid-template-columns:1fr}
+      .optional-card{max-width:100%}
+      .card-art{height:105px}
+      .hero-title{font-size:25px}
+      .section-heading{font-size:16px}
+      .sequence-note{padding:13px}
+    }
+  </style>
+</head>
+<body>
+  <main class="guide-wrap">
+    <header class="guide-header">
+      <div class="mark" aria-label="Shark">🦈</div>
+      <div>
+        
+        <h1 class="hero-title">PS5 Payload Guide</h1>
+        <p class="hero-copy">Recommended payloads to combine in RunPayload and load through Autoloader. Follow the order below. For browser interfaces, replace <code>&lt;PS5_IP&gt;</code> with your console IP and connect from the same local network.</p>
+      </div>
+      <a class="repo" href="./index.html">RunPayload ↗</a>
+    </header>
+
+    <section class="guide-section">
+      <h2 class="section-heading">Recommended Autoloader setup</h2>
+      <p class="section-intro">Load these payloads in sequence. Keep the order shown for the standard setup.</p>
+      <div class="payload-grid">
+        <a class="payload-card-guide primary" href="https://github.com/EchoStretch/kstuff-ng/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://avatars.githubusercontent.com/u/98502641?v=4" alt="EchoStretch GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">01</span><div><div class="card-title">Kstuff-NG</div><div class="card-subtitle">Compatibility layer · load first</div></div></div>
+          <p class="card-description">Provides kernel-level patches required for features such as fake-package (fPKG) support on compatible firmware. Load it before payloads that depend on kstuff; firmware support depends on the specific release.</p>
+          </div>
+        </a>
+        <a class="payload-card-guide mount-option" href="https://github.com/drakmor/ShadowMountPlus/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://avatars.githubusercontent.com/u/1344732?v=4" alt="drakmor GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">02</span><div><div class="card-title">ShadowMountPlus</div><div class="card-subtitle">Game library and mount support</div></div></div>
+          <p class="card-description">An automated background game mounter and library manager. It scans configured internal and external locations for game folders and supported disk-image formats, registers titles on the home screen, and provides a web interface for managing games, files, PKGs, updates and DLC.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:10101</code> (default port)</div>
+          </div>
+        </a>
+        <div class="or-divider" style="grid-column:1/-1">Or choose BackPork instead of ShadowMountPlus</div>
+        <a class="payload-card-guide mount-option" href="https://github.com/BestPig/BackPork/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://avatars.githubusercontent.com/u/363342?v=4" alt="BestPig GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">02 ALT</span><div><div class="card-title">BackPork</div><div class="card-subtitle">Alternative to ShadowMountPlus · PKG support</div></div></div>
+          <p class="card-description">A lightweight background library-sideloading payload. It detects game launches and mounts a game's prepared <code>fakelib</code> directory over its library path, allowing compatible replacement libraries to be used without overwriting the originals. Choose it instead of ShadowMountPlus when your setup specifically uses BackPork; do not load both together.</p>
+          </div>
+        </a>
+        <div class="yellow-divider" style="grid-column:1/-1" aria-hidden="true"></div>
+        <a class="payload-card-guide" href="https://github.com/drakmor/nanoDNS/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://avatars.githubusercontent.com/u/1344732?v=4" alt="drakmor GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">03</span><div><div class="card-title">nanoDNS</div><div class="card-subtitle">DNS utility</div></div></div>
+          <p class="card-description">A lightweight local DNS proxy for PS4/PS5. It can apply configurable domain overrides (the default configuration blocks selected PlayStation Network and update domains) and forwards other DNS requests to your chosen upstream resolvers. <strong>To use the local proxy, set the PS5 primary DNS to <code>127.0.0.1</code></strong>.</p>
+          </div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/owendswang/ps5-web-browser-fullscreen/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://avatars.githubusercontent.com/u/9076865?v=4" alt="owendswang GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">04</span><div><div class="card-title">PS5 Web Browser Fullscreen</div><div class="card-subtitle">Fullscreen browser</div></div></div>
+          <p class="card-description">Removes the PS5 browser's interface chrome and size restrictions to provide a 1920×1080 fullscreen layout, while retaining the analog-stick pointer, X-to-click, Circle-to-go-back and localhost access. Changes are applied in memory; no system files are modified. Reapply after a reboot or language change.</p>
+          </div>
+        </a>
+        <a class="payload-card-guide hen-option" href="https://github.com/aydencharles/onionHEN/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://raw.githubusercontent.com/aydencharles/onionHEN/main/assets/logo.png" alt="aydencharles GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">05</span><div><div class="card-title">OnionHEN</div><div class="card-subtitle">Load last</div></div></div>
+          <p class="card-description">An all-in-one PS5 homebrew enabler and Toolbox. It prepares the system, adds a native Settings Toolbox, and provides a game overlay (FPS, CPU, GPU, memory, temperatures and network), cheat management, XML game patches, user-payload and plugin management, Remote Play pairing, and other console tools. It requires kstuff to be loaded separately; OnionHEN does not include or start it.</p>
+          </div>
+        </a>
+        <div class="or-divider hen-divider" style="grid-column:1/-1">Or choose nexHEN instead of OnionHEN</div>
+        <a class="payload-card-guide hen-option" href="https://github.com/ItsJokerZz/nexHEN/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://raw.githubusercontent.com/ItsJokerZz/nexHEN/main/source/bootstrapper/assets/images/icons/logo.png" alt="ItsJokerZz GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">05 ALT</span><div><div class="card-title">nexHEN</div><div class="card-subtitle">Alternative to OnionHEN · PS4 / PS5</div></div></div>
+          <p class="card-description">A unified homebrew enabler for PS4 and PS5, built around a native Toolbox and shared feature set. It includes game overlays, cheats, payloads and plugins (including early per-game plugin loading), home-screen and library tools, package installation, system utilities and an updater. Core fake-package features require kstuff. Use nexHEN instead of OnionHEN; do not load both HENs.</p>
+          </div>
+        </a>
+      </div>
+      <div class="sequence-note"><span class="note-icon">ⓘ</span><div><strong>Suggested sequence:</strong> Kstuff → (ShadowMountPlus OR BackPork) → nanoDNS → PS5 Web Browser Fullscreen → (OnionHEN OR nexHEN). Choose only one between ShadowMountPlus and BackPork, and load only one HEN. Wait for the relevant PS5 system notifications before using the console.</div></div>
+
+      <div class="guide-section">
+        <h2 class="section-heading">Alternative all-in-one payloads</h2>
+        <p class="section-intro">Prefer a combined payload? Use one of these alternatives instead of loading the corresponding components separately. Do not add the same components twice.</p>
+        <div class="payload-grid">
+          <a class="payload-card-guide all-in-one" href="https://github.com/SHARKSIT/RunGames-NG/releases" target="_blank" rel="noopener noreferrer">
+            <div class="card-art"><img src="https://avatars.githubusercontent.com/u/97805351?v=4" alt="SHARKSIT GitHub avatar"></div>
+            <div class="card-content"><div class="card-top"><span class="step">ALT 1</span><div><div class="card-title">RunGames-NG</div><div class="card-subtitle">Kstuff-NG + ShadowMountPlus</div></div></div>
+            <p class="card-description">Combines Kstuff-NG and ShadowMountPlus into one ELF: the compatibility layer and automated game-mounting/library manager are delivered together. The NoNotify build suppresses the components' debug notifications for a cleaner screen. Use it instead of loading those two components separately; firmware compatibility follows the versions bundled in the build.</p>
+            </div>
+          </a>
+          <a class="payload-card-guide all-in-one" href="https://github.com/SHARKSIT/RunPKG-NG/releases" target="_blank" rel="noopener noreferrer">
+            <div class="card-art"><img src="https://avatars.githubusercontent.com/u/97805351?v=4" alt="SHARKSIT GitHub avatar"></div>
+            <div class="card-content"><div class="card-top"><span class="step">ALT 2</span><div><div class="card-title">RunPKG-NG</div><div class="card-subtitle">Kstuff-NG + BackPork</div></div></div>
+            <p class="card-description">Combines Kstuff-NG and BackPork into one ELF for compatible fPKG game setups. Kstuff-NG provides the required compatibility patches, while BackPork handles the game's prepared library-sideloading files. The NoNotify build suppresses debug notifications. BackPork must be included in the game itself, not placed in <code>/data/homebrew/BackPork</code>. Use it instead of the separate Kstuff-NG and BackPork payloads.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+
+    <section class="guide-section">
+      <h2 class="section-heading">Manual payloads · use when needed</h2>
+      <p class="section-intro">These utilities are intended to be launched manually when you need their specific functions.</p>
+      <div class="payload-grid">
+        <a class="payload-card-guide" href="https://github.com/itsPLK/ps5-pkg-manager/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://raw.githubusercontent.com/itsPLK/ps5-pkg-manager/main/assets/icon0.png" alt="itsPLK GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">M1</span><div><div class="card-title">PS5 PKG Manager</div><div class="card-subtitle">Package management</div></div></div>
+          <p class="card-description">A web-based PS5 package manager. Browse PKGs on USB storage or Samba/SMB network shares, install directly without first copying packages to the console, and handle multi-part packages with disc-swap prompts. It also shows installed versions, offers a home-screen shortcut and can clean up leftover files.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:8844</code></div>
+          </div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/owendswang/ps5-web-file-manager/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://avatars.githubusercontent.com/u/9076865?v=4" alt="owendswang GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">M2</span><div><div class="card-title">PS5 Web File Manager</div><div class="card-subtitle">File management</div></div></div>
+          <p class="card-description">A browser-based file manager for the PS5. Browse local storage and USB drives, copy, move, rename, delete and edit files, and connect to SMB, FTP or WebDAV locations. It also supports uploads/downloads from another device, archive extraction (with its helper), PKG preview/installation and sending ELF payloads to the local loader.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:8888</code> (if the port is busy, use the actual port shown in the PS5 notification)</div></div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/phantomptr/ps5upload/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://avatars.githubusercontent.com/u/254021847?v=4" alt="phantomptr GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">M3</span><div><div class="card-title">PS5Upload</div><div class="card-subtitle">File transfer</div></div></div>
+          <p class="card-description">A PS5 transfer and management suite with a companion client for desktop, phone and browser. It supports resumable, verified uploads; package and game-folder installation; file browsing; save management; console monitoring; cheats and remote-play features. Use it when you need a broader PC-to-console workflow rather than a simple FTP transfer.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;HOST&gt;:19113</code> (self-hosted Web UI / Docker engine; this is not a PS5 payload web server)</div></div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/seregonwar/zftpd/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://raw.githubusercontent.com/seregonwar/zftpd/main/assets/zftpd-logo.png" alt="zftpd logo"></div>
+          <div class="card-content"><div class="card-top"><span class="step">M4</span><div><div class="card-title">zftpd</div><div class="card-subtitle">High-performance FTP server · PS4 / PS5</div></div></div>
+          <p class="card-description">A high-performance FTP server for PS4 and PS5, designed for fast and reliable file transfers over the network. Supports resumable uploads, concurrent connections, server-side file operations and transfer recovery. Its optional ZHTTP component adds a browser-based file explorer for browsing, downloading and uploading files without a separate FTP client.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:2120</code> (default console port; if another port is selected, use the port shown in the PS5 notification)</div>
+          </div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/Pharaoh2k/ps5debug-NG/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://github.com/Pharaoh2k.png" alt="Pharaoh2k GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">M5</span><div><div class="card-title">PS5Debug-NG</div><div class="card-subtitle">PS5 debugger · TCP server</div></div></div>
+          <p class="card-description">A remote debugger for jailbroken PS5 consoles. It runs a TCP command server inside SceShellCore and lets compatible clients enumerate processes, inspect and modify process memory, query mappings and metadata, manage breakpoints, and interact with kernel memory. Intended for debugging and advanced development.</p>
+          </div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/illusionyy/ps-patch-system/releases" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://github.com/illusionyy.png" alt="illusionyy GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">M6</span><div><div class="card-title">PS Patch System</div><div class="card-subtitle">PS4 / PS5 app patching</div></div></div>
+          <p class="card-description">A PS4/PS5 application-patching system with a local web interface. It loads user-created XML game patches (currently targeting executable files such as <code>eboot.bin</code> and SELF/ELF files) and can patch ShellCore to expose <code>/data</code> inside the sandbox. On PS5, use the Prospero patch-bundle loader, then manage and apply patches from the console or another device on the network.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:23900</code></div></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2 class="section-heading">Save tools</h2>
+      <p class="section-intro">Tools for managing, backing up and transferring PS5 save data.</p>
+      <div class="payload-grid">
+        <a class="payload-card-guide" href="https://www.garlicsaves.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://www.garlicsaves.com/static/favicon.svg" alt="earthonion GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">S1</span><div><div class="card-title">Garlic Saves</div><div class="card-subtitle">Save management</div></div></div>
+          <p class="card-description">A browser-based PS5 save utility for browsing, decrypting and encrypting save data. Its embedded web interface lets you inspect save contents and add or replace files; it also supports configurable local, USB, FTP and Google Drive backup targets, including optional automatic backups.</p></div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/earthonion/garlic-savemgr/" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://github.com/earthonion.png" alt="earthonion GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">S2</span><div><div class="card-title">Garlic Save Manager</div><div class="card-subtitle">Save management utility</div></div></div>
+          <p class="card-description">A save-management project for organizing and handling PS5 save data.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:8082</code></div></div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/bc160201983/ps5-cloud-save/" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://raw.githubusercontent.com/bc160201983/ps5-cloud-save/main/docs/logo.svg" alt="bc160201983 GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">S3</span><div><div class="card-title">PS5 Cloud Save</div><div class="card-subtitle">Cloud save backup</div></div></div>
+          <p class="card-description">A self-hosted save-backup and sync tool for jailbroken PS5 consoles. From a browser on your PC, phone or tablet, back up saves manually, when a game closes or on a schedule; keep versioned copies in WebDAV-compatible cloud storage, sync saves between two PS5s over LAN or cloud, share saves, and copy them to/from USB.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:8082</code></div></div>
+        </a>
+        <a class="payload-card-guide" href="https://github.com/rajeshca911/Save-Transfer-Wizard/" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://github.com/rajeshca911.png" alt="rajeshca911 GitHub avatar"></div>
+          <div class="card-content"><div class="card-top"><span class="step">S4</span><div><div class="card-title">Save Transfer Wizard</div><div class="card-subtitle">Save transfer tool</div></div></div>
+          <p class="card-description">A Windows utility for managing PS5 saves over FTP. It can browse user profiles and saves, decrypt and mount saves for editing, transfer them between the console and PC, upload replacements, and delete saves. Requires FTP to be enabled on the console; decrypted-save workflows also use a compatible ps5debug payload.</p></div>
+        </a>
+      </div>
+    </section>
+
+    </section>
+
+    <footer class="guide-footer">
+      <div><a href="./index.html">RunPayload</a></div>
+      <div style="margin-top:7px"><a href="https://t.me/consiglieguide" target="_blank" rel="noopener noreferrer">@consiglieguide</a></div>
+    </footer>
+  </main>
+</body>
+</html>
