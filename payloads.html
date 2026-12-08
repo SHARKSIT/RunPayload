@@ -112,29 +112,29 @@
     </header>
 
     <section class="guide-section">
-
-    <section class="guide-section">
       <h2 class="section-heading" style="color:#fecaca">Exploit &amp; Autoloader tools</h2>
-      <p class="section-intro">Automatically loads the kernel exploit and your ELF payloads.</p>
+      <p class="section-intro">A1 and A2 are alternative exploit entry points, not consecutive steps. You can install both and keep one as a backup. Whichever one you use, once the exploit succeeds it sends A3 (PS5 Payload Manager), which starts the payloads configured in its Autoload list. Import your generated <code>RunPayload.elf</code> into Payload Manager and add it to the Autoload list.</p>
       <div class="payload-grid">
         <a class="payload-card-guide autoloader-option" href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://raw.githubusercontent.com/itsPLK/ps5-webkit-autoloader/main/assets/icon.svg" alt="PS5 WebKit Autoloader icon"></div>
-          <div class="card-content"><div class="card-top"><span class="step">A1</span><div><div class="card-title">PS5 WebKit Autoloader</div><div class="card-subtitle">WebKit exploit autoloader</div></div></div>
-          <p class="card-description">Automatically loads the kernel exploit and your ELF payloads through the PS5 WebKit entry point.</p><span class="card-link">GitHub repository ↗</span></div>
+          <div class="card-content"><div class="card-top"><span class="step">A1</span><div><div class="card-title">PS5 WebKit Autoloader</div><div class="card-subtitle">WebKit exploit · alternative entry point</div></div></div>
+          <p class="card-description">Automatically runs the kernel exploit through the PS5 WebKit entry point, then sends A3 to start your configured payloads.</p><span class="card-link">GitHub repository ↗</span></div>
         </a>
         <a class="payload-card-guide autoloader-option" href="https://github.com/itsPLK/ps5-y2jb-autoloader" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://raw.githubusercontent.com/itsPLK/ps5-y2jb-autoloader/main/src/icon0.png" alt="PS5 Y2JB Autoloader icon"></div>
-          <div class="card-content"><div class="card-top"><span class="step">A2</span><div><div class="card-title">PS5 Y2JB Autoloader</div><div class="card-subtitle">Y2JB exploit autoloader</div></div></div>
-          <p class="card-description">Automatically loads the kernel exploit and your ELF payloads through the Y2JB entry point.</p><span class="card-link">GitHub repository ↗</span></div>
+          <div class="card-content"><div class="card-top"><span class="step">A2</span><div><div class="card-title">PS5 Y2JB Autoloader</div><div class="card-subtitle">Y2JB exploit · alternative entry point</div></div></div>
+          <p class="card-description">Automatically runs the kernel exploit through the Y2JB entry point, then sends A3 to start your configured payloads. Keep it installed as a backup or use it as your main entry point.</p><span class="card-link">GitHub repository ↗</span></div>
         </a>
         <a class="payload-card-guide autoloader-option" href="https://github.com/itsPLK/ps5-payload-manager" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://raw.githubusercontent.com/itsPLK/ps5-payload-manager/main/assets/icon0.png" alt="PS5 Payload Manager icon"></div>
-          <div class="card-content"><div class="card-top"><span class="step">A3</span><div><div class="card-title">PS5 Payload Manager</div><div class="card-subtitle">ELF payload management</div></div></div>
-          <p class="card-description">A companion tool for managing and loading ELF payloads on your PS5.</p><span class="card-link">GitHub repository ↗</span></div>
+          <div class="card-content"><div class="card-top"><span class="step">A3</span><div><div class="card-title">PS5 Payload Manager</div><div class="card-subtitle">Shared payload launcher · Autoload</div></div></div>
+          <p class="card-description">Receives the handoff from either A1 or A2 and launches the payloads in its Autoload list. Import your generated <code>RunPayload.elf</code> into Payload Manager, then add it to Autoload.</p>
+          <div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:8084</code> (replace <code>&lt;PS5_IP&gt;</code> with your console IP).</div>
+          <span class="card-link">GitHub repository ↗</span></div>
         </a>
       </div>
     </section>
-\n      <h2 class="section-heading">Recommended Autoloader setup</h2>
+      <h2 class="section-heading">Recommended Autoloader setup</h2>
       <p class="section-intro">Load these payloads in sequence. Keep the order shown for the standard setup.</p>
       <div class="payload-grid">
         <a class="payload-card-guide primary" href="https://github.com/EchoStretch/kstuff-ng/releases" target="_blank" rel="noopener noreferrer">
