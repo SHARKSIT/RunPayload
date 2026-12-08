@@ -15,6 +15,8 @@
     .payload-guidance{margin:0 0 16px;padding:14px 16px;border:1px solid rgba(96,165,250,.55);border-radius:12px;background:rgba(30,64,175,.18);color:#bfdbfe}
     .payload-guidance p{margin:0 0 10px;line-height:1.5}
     .payload-guidance p:last-child{margin-bottom:0}
+    .final-warning{margin:12px 0 0;padding:12px 14px;border:1px solid rgba(248,113,113,.65);border-radius:10px;background:rgba(127,29,29,.2);color:#fecaca}
+    .final-warning .field-hint{margin:0}
   </style>
 </head>
 <body>
@@ -66,7 +68,9 @@
         <div class="notification-editor">
           <label for="end-message">Write your custom message</label>
           <input id="end-message" type="text" maxlength="3000" placeholder="Welcome to PS5 Jailbreak by SHARKS 🦈" disabled>
-          <p class="field-hint"><strong>Important:</strong> After sending the payloads, wait for the PS5 system toast notifications from <strong>ShadowMountPlus</strong> and <strong>OnionHEN</strong> (displayed on the right side of the screen) before using your PS5.</p>
+          <div class="final-warning" role="note">
+            <p class="field-hint"><strong>Important:</strong> After sending the payloads, wait for the PS5 system toast notifications from <strong>ShadowMountPlus</strong> and <strong>OnionHEN</strong> (displayed on the right side of the screen) before using your PS5.</p>
+          </div>
         </div>
       </div>
     </section>
