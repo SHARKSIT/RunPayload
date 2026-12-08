@@ -208,10 +208,10 @@ async function waitForBuild(job) {
       const link = $("#runlink");
       link.href = url;
       link.download = "RunPayload-" + job + ".zip";
-      link.textContent = "Download RunPayload.elf (ZIP)";
+      link.textContent = "Download RunPayload.elf + NoNotify report (ZIP)";
       link.removeAttribute("target");
       link.hidden = false;
-      setStatus("Done! Download the ZIP file: it contains RunPayload.elf.", 100);
+      setStatus("Done! The ZIP contains RunPayload.elf and nonotify-report.txt with per-payload patch results.", 100);
       await refreshBuildCounter();
       return;
     }
