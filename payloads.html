@@ -54,6 +54,9 @@
     .card-title{min-width:0;color:#f1f7ff;font-size:14px;font-weight:850;line-height:1.3;overflow-wrap:anywhere}
     .card-subtitle{color:#8fa4c0;font-size:10px;margin-top:3px}
     .card-description{color:#aebed3;font-size:12px;line-height:1.6;margin:2px 0 15px}
+    .browser-access{margin:-5px 0 14px;padding:8px 10px;border:1px solid rgba(84,162,255,.2);border-radius:8px;background:rgba(48,128,255,.07);color:#9db6d5;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+    .browser-access strong{color:#b9d8ff;font-weight:800}
+    .browser-access code{color:#d7e9ff;font-size:11px}
     .card-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;align-self:flex-start;margin-top:auto;padding:9px 12px;border:1px solid rgba(84,162,255,.42);border-radius:9px;background:rgba(48,128,255,.12);color:#a9ceff;text-decoration:none;font-size:11px;font-weight:800;transition:.18s ease}
     .card-link:hover{border-color:#54a2ff;background:rgba(48,128,255,.23);color:#fff}
     .primary .card-link{border-color:rgba(0,210,148,.42);background:rgba(0,210,148,.1);color:#76eac5}
@@ -96,7 +99,7 @@
       <div>
         
         <h1 class="hero-title">PS5 Payload Guide</h1>
-        <p class="hero-copy">Recommended payloads to combine in RunPayload and load through Autoloader. Follow the order below.</p>
+        <p class="hero-copy">Recommended payloads to combine in RunPayload and load through Autoloader. Follow the order below. For browser interfaces, replace <code>&lt;PS5_IP&gt;</code> with your console IP and connect from the same local network.</p>
       </div>
       <a class="repo" href="./index.html">RunPayload ↗</a>
     </header>
@@ -114,7 +117,7 @@
         <a class="payload-card-guide mount-option" href="https://github.com/drakmor/ShadowMountPlus/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/1344732?v=4" alt="drakmor GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">02</span><div><div class="card-title">ShadowMountPlus</div><div class="card-subtitle">Game library and mount support</div></div></div>
-          <p class="card-description">An automated background game mounter and library manager. It scans configured internal and external locations for game folders and supported disk-image formats, registers titles on the home screen, and provides a web interface for managing games, files, PKGs, updates and DLC.</p>
+          <p class="card-description">An automated background game mounter and library manager. It scans configured internal and external locations for game folders and supported disk-image formats, registers titles on the home screen, and provides a web interface for managing games, files, PKGs, updates and DLC.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:10101</code> (default port)</div>
           </div>
         </a>
         <div class="or-divider" style="grid-column:1/-1">Or choose BackPork instead of ShadowMountPlus</div>
@@ -180,23 +183,23 @@
         <a class="payload-card-guide" href="https://github.com/itsPLK/ps5-pkg-manager/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://raw.githubusercontent.com/itsPLK/ps5-pkg-manager/main/assets/icon0.png" alt="itsPLK GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">M1</span><div><div class="card-title">PS5 PKG Manager</div><div class="card-subtitle">Package management</div></div></div>
-          <p class="card-description">A web-based PS5 package manager. Browse PKGs on USB storage or Samba/SMB network shares, install directly without first copying packages to the console, and handle multi-part packages with disc-swap prompts. It also shows installed versions, offers a home-screen shortcut and can clean up leftover files.</p>
+          <p class="card-description">A web-based PS5 package manager. Browse PKGs on USB storage or Samba/SMB network shares, install directly without first copying packages to the console, and handle multi-part packages with disc-swap prompts. It also shows installed versions, offers a home-screen shortcut and can clean up leftover files.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:8844</code></div>
           </div>
         </a>
         <a class="payload-card-guide" href="https://github.com/owendswang/ps5-web-file-manager/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/9076865?v=4" alt="owendswang GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">M2</span><div><div class="card-title">PS5 Web File Manager</div><div class="card-subtitle">File management</div></div></div>
-          <p class="card-description">A browser-based file manager for the PS5. Browse local storage and USB drives, copy, move, rename, delete and edit files, and connect to SMB, FTP or WebDAV locations. It also supports uploads/downloads from another device, archive extraction (with its helper), PKG preview/installation and sending ELF payloads to the local loader.</p></div>
+          <p class="card-description">A browser-based file manager for the PS5. Browse local storage and USB drives, copy, move, rename, delete and edit files, and connect to SMB, FTP or WebDAV locations. It also supports uploads/downloads from another device, archive extraction (with its helper), PKG preview/installation and sending ELF payloads to the local loader.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:8888</code> (if the port is busy, use the actual port shown in the PS5 notification)</div></div>
         </a>
         <a class="payload-card-guide" href="https://github.com/phantomptr/ps5upload/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/254021847?v=4" alt="phantomptr GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">M3</span><div><div class="card-title">PS5Upload</div><div class="card-subtitle">File transfer</div></div></div>
-          <p class="card-description">A PS5 transfer and management suite with a companion client for desktop, phone and browser. It supports resumable, verified uploads; package and game-folder installation; file browsing; save management; console monitoring; cheats and remote-play features. Use it when you need a broader PC-to-console workflow rather than a simple FTP transfer.</p></div>
+          <p class="card-description">A PS5 transfer and management suite with a companion client for desktop, phone and browser. It supports resumable, verified uploads; package and game-folder installation; file browsing; save management; console monitoring; cheats and remote-play features. Use it when you need a broader PC-to-console workflow rather than a simple FTP transfer.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;HOST&gt;:19113</code> (self-hosted Web UI / Docker engine; this is not a PS5 payload web server)</div></div>
         </a>
         <a class="payload-card-guide" href="https://github.com/seregonwar/zftpd/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://raw.githubusercontent.com/seregonwar/zftpd/main/assets/zftpd-logo.png" alt="zftpd logo"></div>
           <div class="card-content"><div class="card-top"><span class="step">M4</span><div><div class="card-title">zftpd</div><div class="card-subtitle">High-performance FTP server · PS4 / PS5</div></div></div>
-          <p class="card-description">A high-performance FTP server for PS4 and PS5, designed for fast and reliable file transfers over the network. Supports resumable uploads, concurrent connections, server-side file operations and transfer recovery. Its optional ZHTTP component adds a browser-based file explorer for browsing, downloading and uploading files without a separate FTP client.</p>
+          <p class="card-description">A high-performance FTP server for PS4 and PS5, designed for fast and reliable file transfers over the network. Supports resumable uploads, concurrent connections, server-side file operations and transfer recovery. Its optional ZHTTP component adds a browser-based file explorer for browsing, downloading and uploading files without a separate FTP client.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:2120</code> (default console port; if another port is selected, use the port shown in the PS5 notification)</div>
           </div>
         </a>
         <a class="payload-card-guide" href="https://github.com/Pharaoh2k/ps5debug-NG/releases" target="_blank" rel="noopener noreferrer">
@@ -208,7 +211,7 @@
         <a class="payload-card-guide" href="https://github.com/illusionyy/ps-patch-system/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://github.com/illusionyy.png" alt="illusionyy GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">M6</span><div><div class="card-title">PS Patch System</div><div class="card-subtitle">PS4 / PS5 app patching</div></div></div>
-          <p class="card-description">A PS4/PS5 application-patching system with a local web interface. It loads user-created XML game patches (currently targeting executable files such as <code>eboot.bin</code> and SELF/ELF files) and can patch ShellCore to expose <code>/data</code> inside the sandbox. On PS5, use the Prospero patch-bundle loader, then manage and apply patches from the console or another device on the network.</p></div>
+          <p class="card-description">A PS4/PS5 application-patching system with a local web interface. It loads user-created XML game patches (currently targeting executable files such as <code>eboot.bin</code> and SELF/ELF files) and can patch ShellCore to expose <code>/data</code> inside the sandbox. On PS5, use the Prospero patch-bundle loader, then manage and apply patches from the console or another device on the network.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:23900</code></div></div>
         </a>
       </div>
     </section>
@@ -225,12 +228,12 @@
         <a class="payload-card-guide" href="https://github.com/earthonion/garlic-savemgr/" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://github.com/earthonion.png" alt="earthonion GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">S2</span><div><div class="card-title">Garlic Save Manager</div><div class="card-subtitle">Save management utility</div></div></div>
-          <p class="card-description">A save-management project for organizing and handling PS5 save data.</p></div>
+          <p class="card-description">A save-management project for organizing and handling PS5 save data.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:8082</code></div></div>
         </a>
         <a class="payload-card-guide" href="https://github.com/bc160201983/ps5-cloud-save/" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://raw.githubusercontent.com/bc160201983/ps5-cloud-save/main/docs/logo.svg" alt="bc160201983 GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">S3</span><div><div class="card-title">PS5 Cloud Save</div><div class="card-subtitle">Cloud save backup</div></div></div>
-          <p class="card-description">A self-hosted save-backup and sync tool for jailbroken PS5 consoles. From a browser on your PC, phone or tablet, back up saves manually, when a game closes or on a schedule; keep versioned copies in WebDAV-compatible cloud storage, sync saves between two PS5s over LAN or cloud, share saves, and copy them to/from USB.</p></div>
+          <p class="card-description">A self-hosted save-backup and sync tool for jailbroken PS5 consoles. From a browser on your PC, phone or tablet, back up saves manually, when a game closes or on a schedule; keep versioned copies in WebDAV-compatible cloud storage, sync saves between two PS5s over LAN or cloud, share saves, and copy them to/from USB.</p><div class="browser-access"><strong>Browser:</strong> <code>http://&lt;PS5_IP&gt;:8082</code></div></div>
         </a>
         <a class="payload-card-guide" href="https://github.com/rajeshca911/Save-Transfer-Wizard/" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://github.com/rajeshca911.png" alt="rajeshca911 GitHub avatar"></div>
