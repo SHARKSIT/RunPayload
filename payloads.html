@@ -42,6 +42,13 @@
     .payload-card-guide.all-in-one:hover,.payload-card-guide.all-in-one:focus-visible{border-color:rgba(125,211,252,.95);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(56,189,248,.18)}
     .all-in-one .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(56,189,248,.3),transparent 65%),linear-gradient(135deg,#102b45,#071329)}
     .all-in-one .step{border-color:rgba(125,211,252,.5);background:rgba(56,189,248,.14);color:#bae6fd}
+
+    .payload-card-guide.autoloader-option{border-color:rgba(248,80,80,.48);background:linear-gradient(150deg,rgba(83,24,31,.72),rgba(17,16,36,.98));box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045),0 0 16px rgba(239,68,68,.1)}
+    .payload-card-guide.autoloader-option:hover,.payload-card-guide.autoloader-option:focus-visible{border-color:rgba(255,110,110,.92);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(239,68,68,.2)}
+    .autoloader-option .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(239,68,68,.32),transparent 65%),linear-gradient(135deg,#421c29,#071329)}
+    .autoloader-option .step{border-color:rgba(248,113,113,.58);background:rgba(239,68,68,.16);color:#fecaca}
+    .autoloader-option .card-link{border-color:rgba(248,113,113,.48);background:rgba(239,68,68,.12);color:#fecaca}
+    .autoloader-option .card-link:hover{border-color:#f87171;background:rgba(239,68,68,.22);color:#fff}
     .card-art{height:118px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,rgba(48,128,255,.3),transparent 65%),linear-gradient(135deg,#101f3c,#071329)}
     .primary .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(0,210,148,.22),transparent 65%),linear-gradient(135deg,#102b36,#071329)}
     .card-art:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.045) 50%,transparent 75%);pointer-events:none}
@@ -105,7 +112,29 @@
     </header>
 
     <section class="guide-section">
-      <h2 class="section-heading">Recommended Autoloader setup</h2>
+
+    <section class="guide-section">
+      <h2 class="section-heading" style="color:#fecaca">Exploit &amp; Autoloader tools</h2>
+      <p class="section-intro">Automatically loads the kernel exploit and your ELF payloads.</p>
+      <div class="payload-grid">
+        <a class="payload-card-guide autoloader-option" href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://raw.githubusercontent.com/itsPLK/ps5-webkit-autoloader/main/assets/icon.svg" alt="PS5 WebKit Autoloader icon"></div>
+          <div class="card-content"><div class="card-top"><span class="step">A1</span><div><div class="card-title">PS5 WebKit Autoloader</div><div class="card-subtitle">WebKit exploit autoloader</div></div></div>
+          <p class="card-description">Automatically loads the kernel exploit and your ELF payloads through the PS5 WebKit entry point.</p><span class="card-link">GitHub repository ↗</span></div>
+        </a>
+        <a class="payload-card-guide autoloader-option" href="https://github.com/itsPLK/ps5-y2jb-autoloader" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://raw.githubusercontent.com/itsPLK/ps5-y2jb-autoloader/main/src/icon0.png" alt="PS5 Y2JB Autoloader icon"></div>
+          <div class="card-content"><div class="card-top"><span class="step">A2</span><div><div class="card-title">PS5 Y2JB Autoloader</div><div class="card-subtitle">Y2JB exploit autoloader</div></div></div>
+          <p class="card-description">Automatically loads the kernel exploit and your ELF payloads through the Y2JB entry point.</p><span class="card-link">GitHub repository ↗</span></div>
+        </a>
+        <a class="payload-card-guide autoloader-option" href="https://github.com/itsPLK/ps5-payload-manager" target="_blank" rel="noopener noreferrer">
+          <div class="card-art"><img src="https://raw.githubusercontent.com/itsPLK/ps5-payload-manager/main/assets/icon0.png" alt="PS5 Payload Manager icon"></div>
+          <div class="card-content"><div class="card-top"><span class="step">A3</span><div><div class="card-title">PS5 Payload Manager</div><div class="card-subtitle">ELF payload management</div></div></div>
+          <p class="card-description">A companion tool for managing and loading ELF payloads on your PS5.</p><span class="card-link">GitHub repository ↗</span></div>
+        </a>
+      </div>
+    </section>
+\n      <h2 class="section-heading">Recommended Autoloader setup</h2>
       <p class="section-intro">Load these payloads in sequence. Keep the order shown for the standard setup.</p>
       <div class="payload-grid">
         <a class="payload-card-guide primary" href="https://github.com/EchoStretch/kstuff-ng/releases" target="_blank" rel="noopener noreferrer">
