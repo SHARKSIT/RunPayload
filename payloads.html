@@ -34,6 +34,10 @@
     .mount-option .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(250,204,21,.28),transparent 65%),linear-gradient(135deg,#332b16,#111329)}
     .mount-option .step{border-color:rgba(250,204,21,.52);background:rgba(234,179,8,.14);color:#f5d875}
     .payload-card-guide.mount-option:hover,.payload-card-guide.mount-option:focus-visible{border-color:rgba(250,204,21,.9);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(234,179,8,.16)}
+    .payload-card-guide.hen-option{border-color:rgba(192,132,252,.62);background:linear-gradient(150deg,rgba(57,30,85,.72),rgba(12,16,38,.98));box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045),0 0 16px rgba(168,85,247,.12)}
+    .payload-card-guide.hen-option:hover,.payload-card-guide.hen-option:focus-visible{border-color:rgba(216,180,254,.95);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(168,85,247,.2)}
+    .hen-option .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(168,85,247,.32),transparent 65%),linear-gradient(135deg,#302047,#071329)}
+    .hen-option .step{border-color:rgba(192,132,252,.55);background:rgba(168,85,247,.16);color:#e9d5ff}
     .payload-card-guide.all-in-one{border-color:rgba(125,211,252,.58);background:linear-gradient(150deg,rgba(18,55,78,.68),rgba(8,21,40,.98));box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045),0 0 16px rgba(56,189,248,.12)}
     .payload-card-guide.all-in-one:hover,.payload-card-guide.all-in-one:focus-visible{border-color:rgba(125,211,252,.95);box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 22px rgba(56,189,248,.18)}
     .all-in-one .card-art{background:radial-gradient(ellipse at 50% 110%,rgba(56,189,248,.3),transparent 65%),linear-gradient(135deg,#102b45,#071329)}
@@ -54,6 +58,8 @@
     .card-link:hover{border-color:#54a2ff;background:rgba(48,128,255,.23);color:#fff}
     .primary .card-link{border-color:rgba(0,210,148,.42);background:rgba(0,210,148,.1);color:#76eac5}
     .primary .card-link:hover{border-color:#00d294;background:rgba(0,210,148,.18);color:#d5fff2}
+    .or-divider.hen-divider{color:#d8b4fe}
+    .or-divider.hen-divider:before,.or-divider.hen-divider:after{background:rgba(192,132,252,.48)}
     .or-divider{display:flex;align-items:center;gap:12px;margin:1px 0;color:#f5d875;font-size:10px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase}
     .or-divider:before,.or-divider:after{content:"";height:1px;flex:1;background:rgba(250,204,21,.24)}
     .yellow-divider{height:1px;margin:3px 0 8px;background:linear-gradient(90deg,transparent 0%,rgba(250,204,21,.12) 8%,rgba(250,204,21,.62) 50%,rgba(250,204,21,.12) 92%,transparent 100%);box-shadow:0 0 9px rgba(250,204,21,.12)}
@@ -131,21 +137,21 @@
           <p class="card-description">Adds the fullscreen browser experience. Place it after nanoDNS in the suggested sequence.</p>
           </div>
         </a>
-        <a class="payload-card-guide primary" href="https://github.com/aydencharles/onionHEN/releases" target="_blank" rel="noopener noreferrer">
+        <a class="payload-card-guide hen-option" href="https://github.com/aydencharles/onionHEN/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/222953547?v=4" alt="aydencharles GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">05</span><div><div class="card-title">OnionHEN</div><div class="card-subtitle">Load last</div></div></div>
-          <p class="card-description">Place OnionHEN at the end. Set a <strong>4000 ms pause immediately before OnionHEN</strong> in RunPayload.</p>
+          <p class="card-description">Place OnionHEN at the end of the sequence.</p>
           </div>
         </a>
-        <div class="or-divider" style="grid-column:1/-1">Or choose nexHEN instead of OnionHEN</div>
-        <a class="payload-card-guide all-in-one" href="https://github.com/ItsJokerZz/nexHEN/releases" target="_blank" rel="noopener noreferrer">
+        <div class="or-divider hen-divider" style="grid-column:1/-1">Or choose nexHEN instead of OnionHEN</div>
+        <a class="payload-card-guide hen-option" href="https://github.com/ItsJokerZz/nexHEN/releases" target="_blank" rel="noopener noreferrer">
           <div class="card-art"><img src="https://avatars.githubusercontent.com/u/47442947?v=4" alt="ItsJokerZz GitHub avatar"></div>
           <div class="card-content"><div class="card-top"><span class="step">05 ALT</span><div><div class="card-title">nexHEN</div><div class="card-subtitle">Alternative to OnionHEN · PS4 / PS5</div></div></div>
           <p class="card-description">A unified homebrew enabler for PS4 and PS5, with a native toolbox, payload and plugin management, and system tools. Use nexHEN in place of OnionHEN; do not load both HENs.</p>
           </div>
         </a>
       </div>
-      <div class="sequence-note"><span class="note-icon">ⓘ</span><div><strong>Suggested sequence:</strong> Kstuff → (ShadowMountPlus OR BackPork) → nanoDNS → PS5 Web Browser Fullscreen → (OnionHEN OR nexHEN). In RunPayload, set a <strong>4000 ms pause before the selected HEN</strong>. Choose only one between ShadowMountPlus and BackPork, and load only one HEN. Wait for the relevant PS5 system notifications before using the console.</div></div>
+      <div class="sequence-note"><span class="note-icon">ⓘ</span><div><strong>Suggested sequence:</strong> Kstuff → (ShadowMountPlus OR BackPork) → nanoDNS → PS5 Web Browser Fullscreen → (OnionHEN OR nexHEN). Choose only one between ShadowMountPlus and BackPork, and load only one HEN. Wait for the relevant PS5 system notifications before using the console.</div></div>
 
       <div class="guide-section">
         <h2 class="section-heading">Alternative all-in-one payloads</h2>
