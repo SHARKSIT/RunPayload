@@ -54,8 +54,15 @@
 
     <section class="panel">
       <h2>2. Options</h2>
-      <label class="check"><input id="nonotify" type="checkbox" checked> NoNotify</label>
-      <p class="muted">Suppress debug notifications from supported payload builds. Native PS5 system notifications remain enabled. Experimental: verified notification callsites are patched; unrecognized payloads are embedded unchanged and may still display notifications.</p>
+      <div class="final-notification">
+        <label class="final-notification-toggle" for="nonotify">
+          <input id="nonotify" type="checkbox" checked>
+          <span class="toggle-copy">
+            <strong>NoNotify</strong>
+            <span>Suppresses debug notifications in supported payloads. Native PS5 system notifications remain enabled. Unsupported payloads may still display notifications.</span>
+          </span>
+        </label>
+      </div>
 
       <div class="final-notification">
         <label class="final-notification-toggle" for="end-notification-enabled">
