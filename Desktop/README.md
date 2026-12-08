@@ -1,25 +1,46 @@
 # RunPayload Desktop
 
-This directory contains the standalone RunPayload desktop application.
+Standalone desktop application, isolated from the online RunPayload website.
 
-## Isolation
+## Implemented
 
-The desktop application is developed and maintained entirely inside this directory.
-The existing online RunPayload website, its assets, build scripts, Cloudflare Worker,
-and deployment workflows remain unchanged.
+- Electron desktop shell and English dark interface
+- Add public GitHub repository URLs (no account login or token)
+- Read the latest published release and detect `.elf` assets
+- Refresh a single repository or the complete local library
+- Download ELF assets and validate their ELF signature before caching
+- Persist the repository list and cached asset metadata in the user's application data folder
+- Windows NSIS installer and macOS universal DMG build configuration
 
-## Planned components
+## Run locally
 
-- `src/` — desktop application source and interface
-- `assets/` — desktop-specific icons and resources
-- `builder/` — local payload packaging/build integration
-- `package.json` — desktop dependencies and scripts
-- `README.md` — setup, development, and build instructions
+Requirements: Node.js 20+ and npm.
 
-## Distribution targets
+```sh
+cd Desktop
+npm install
+npm start
+```
 
-- Windows: installer executable
-- macOS: DMG, targeting Intel and Apple Silicon where dependencies permit
+## Build installers locally
 
-The desktop app will maintain its own local repository library and cache. No files
-from the online application are required to be modified for desktop development.
+```sh
+npm run dist:win
+npm run dist:mac
+```
+
+The Windows installer must be built on Windows. The universal macOS DMG must be built on macOS with a compatible universal Electron toolchain. Code signing and notarization are not configured yet.
+
+## Data and privacy
+
+Repository metadata and downloaded ELF files are stored locally under Electron's per-user application data directory. No payloads are uploaded to the online RunPayload Worker. GitHub public API access is unauthenticated; rate limits may apply.
+
+## Local ELF builder
+
+The repository manager and local cache are the first implementation stage. The PS5 SDK/toolchain integration and final local ELF packager are not yet complete. They must be implemented and tested independently before the desktop app can produce a working `RunPayload.elf`.
+
+The online Worker currently handles build-time behavior that is not present in the standalone launcher source (including per-payload metadata and NoNotify processing). The desktop version will not claim to support those options until that behavior has been ported and verified locally.
+
+## Isolation guarantee
+
+All desktop source, configuration, and documentation live under `Desktop/`. The online site's HTML, JavaScript, CSS, Worker, launcher, builder, and deployment workflows have not been changed.
