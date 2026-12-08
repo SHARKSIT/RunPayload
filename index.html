@@ -12,6 +12,9 @@
     .kstuff-warning{margin:0 0 16px;padding:14px 16px;border:2px solid #ef4444;border-radius:12px;background:rgba(127,29,29,.22);color:#fecaca}
     .kstuff-warning strong{display:block;color:#f87171;font-size:1rem;margin-bottom:5px}
     .kstuff-warning p{margin:0;color:#fee2e2;line-height:1.5}
+    .payload-guidance{margin:0 0 16px;padding:14px 16px;border:1px solid rgba(96,165,250,.55);border-radius:12px;background:rgba(30,64,175,.18);color:#bfdbfe}
+    .payload-guidance p{margin:0 0 10px;line-height:1.5}
+    .payload-guidance p:last-child{margin-bottom:0}
   </style>
 </head>
 <body>
@@ -41,8 +44,10 @@
         <strong>⚠️ WARNING — DO NOT USE Kstuff-NG v1.04</strong>
         <p>Kstuff-NG v1.04 may cause a Kernel Panic (KP) on PS5. Use a previous version instead. Avoid v1.04 until a new v1.05 release is available.</p>
       </div>
-      <p class="muted">The list order determines the order in which payloads are sent to the PS5. Use the arrows to rearrange them. A separate Pause row appears between payloads. Set the delay in milliseconds (ms, 0–5000). The delay is measured after the preceding payload is sent, not after it finishes executing.</p>
-      <p class="muted"><strong>Recommended payload order:</strong> place Kstuff first, ShadowMountPlus (or BackPork) second, and OnionHEN last. Set the pause immediately before OnionHEN to <strong>4000 ms</strong>.</p>
+      <div class="payload-guidance">
+        <p>The list order determines the order in which payloads are sent to the PS5. Use the arrows to rearrange them. A separate Pause row appears between payloads. Set the delay in milliseconds (ms, 0–5000). The delay is measured after the preceding payload is sent, not after it finishes executing.</p>
+        <p><strong>Recommended payload order:</strong> place Kstuff first, ShadowMountPlus (or BackPork) second, and OnionHEN last. Set the pause immediately before OnionHEN to <strong>4000 ms</strong>.</p>
+      </div>
     </section>
 
     <section class="panel">
