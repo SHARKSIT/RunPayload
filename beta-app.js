@@ -356,58 +356,6 @@ async function runBuild(mode) {
 $("#end-notification-enabled").addEventListener("change", syncNotificationOption);
 $("#build-official").addEventListener("click", () => runBuild("official"));
 $("#build-beta").addEventListener("click", () => runBuild("beta"));
-$("#end-notification-enabled").addEventListener("change", syncNotificationOption);
-
-$("#build").addEventListener("click", async () => {
-  if (!files.length || building) return;
-  const conflicts = getPayloadConflicts();
-  if (conflicts.length) {
-    setStatus("Fix the payload conflicts before building: " + conflicts.join(" "), 0);
-    return;
-  }
-
-  const notificationEnabled = $("#end-notification-enabled").checked;
-  const endMessage = $("#end-message").value.trim();
-  if (notificationEnabled && !endMessage) {
-    setStatus("Enter a final PS5 notification message.", 0);
-    $("#end-message").focus();
-    return;
-  }
-  if (notificationEnabled && new TextEncoder().encode(endMessage).length > 3000) {
-    setStatus("The final notification must not exceed 3000 UTF-8 bytes.", 0);
-    $("#end-message").focus();
-    return;
-  }
-
-  building = true;
-  $("#runlink").hidden = true;
-  render();
-  setStatus("Checking and uploading payloads…", 5);
-
-  try {
-    const form = new FormData();
-    files.forEach((item, index) => {
-      const originalName = item.file.name.replace(/\.elf$/i, "").replace(/[^a-zA-Z0-9._-]/g, "_").replace(/^\.+/, "").slice(0, 100) || "Unknown_payload";
-      const uploadName = String(index).padStart(4, "0") + "-p" + item.pause + ($("#nonotify").checked ? "-nn" : "") + "-" + originalName + ".elf";
-      form.append("files", item.file, uploadName);
-    });
-    // The start message is retained for compatibility with the current Worker.
-    form.append("start_message", "RunPayload");
-    form.append("end_message", notificationEnabled ? endMessage : "RunPayload");
-    form.append("end_notification_enabled", notificationEnabled ? "true" : "false");
-
-    const started = await requestJson("/beta/build", { method: "POST", body: form });
-    if (!started.job) throw new Error("The service did not return a build ID.");
-
-    setStatus("Payloads uploaded. Waiting for the build…", 75);
-    await waitForBuild(started.job);
-  } catch (error) {
-    setStatus("Error: " + error.message, 0);
-  } finally {
-    building = false;
-    render();
-  }
-});
 
 render();
 syncNotificationOption();
