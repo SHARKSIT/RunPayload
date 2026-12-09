@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#020618">
   <title>RunPayload – PS5 ELF Builder</title>
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
   <style>
     .brand-mark{font-size:48px;line-height:1;display:block}
     .tagline{margin:6px 0 0;color:#94a3b8;font-size:12px;line-height:1.4;font-style:italic;letter-spacing:.01em}
@@ -44,12 +44,13 @@
         <input id="files" type="file" accept=".elf,application/octet-stream" multiple>
       </div>
       <ol id="items" class="items"></ol>
+      <div id="payload-conflicts" class="payload-conflicts" role="alert" hidden></div>
       <div class="final-warning" role="alert">
         <p class="field-hint toast-warning"><strong class="toast-label">Important:</strong> Kstuff-NG v1.04 may cause a Kernel Panic (KP) on PS5. Use a previous version instead and avoid v1.04 until a new v1.05 release is available.</p>
       </div>
       <div class="payload-guidance">
-        <p>The list order determines the order in which payloads are sent to the PS5. Use the arrows to rearrange them. A separate Pause row appears between payloads. Set the delay in milliseconds (ms, 0–5000). The delay is measured after the preceding payload is sent, not after it finishes executing.</p>
-        <p><strong>Recommended payload order:</strong> place Kstuff first, ShadowMountPlus (or BackPork) second, and OnionHEN last.</p>
+        <p>The list order determines the order in which payloads are sent to the PS5. Rearrange them using the drag handle (mouse or touch) or the arrows. A separate Pause row appears between payloads. Set the delay in milliseconds (ms, 0–5000). The delay is measured after the preceding payload is sent, not after it finishes executing.</p>
+        <p><strong>Default payload order:</strong> Kstuff first, ShadowMountPlus or BackPork second, other payloads next, and OnionHEN, NexHEN, EtaHEN or Aniketos last. Only one of ShadowMountPlus/BackPork and only one of the four HEN payloads can be included. If incompatible alternatives are added, the page warns you and disables the build until you remove one. You can still change the order manually.</p>
       </div>
       <div class="final-warning" role="note">
         <p class="field-hint toast-warning"><strong class="toast-label">Important:</strong> Payload Manager and WebKit Autoloader should not be combined with other payloads into a single ELF file. Send each one individually, only once.</p>
@@ -104,6 +105,6 @@
       <div class="version">Version 0.6</div>
     </footer>
   </main>
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=31"></script>
 </body>
 </html>
