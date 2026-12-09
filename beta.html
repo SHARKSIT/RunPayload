@@ -14,6 +14,14 @@
     .beta-label{display:inline-block;margin-top:5px;padding:3px 8px;border:1px solid #d99a32;border-radius:6px;color:#f2b84b;font-size:12px;font-weight:700;letter-spacing:.08em}
     .payload-conflicts{margin:12px 0;padding:12px 14px;border:1px solid rgba(248,113,113,.55);border-radius:10px;background:rgba(127,29,29,.2);color:#fecaca;font-size:12px;line-height:1.55;font-weight:650}
     .payload-conflicts[hidden]{display:none}
+    .build-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+    .build-actions button{min-height:48px;font-weight:800;letter-spacing:.04em}
+    .build-actions button:disabled{opacity:.42;cursor:not-allowed}
+    .build-official{background:#2563eb}
+    .build-beta{background:#b7791f}
+    .build-test{background:#475569}
+    .build-mode-hint{margin-top:8px}
+    @media(max-width:520px){.build-actions{grid-template-columns:1fr}.build-actions button{min-height:44px}}
   </style>
 </head>
 <body>
@@ -79,7 +87,12 @@
 
     <section class="panel">
       <h2>3. Build</h2>
-      <button id="build" disabled>Build RunPayload.elf</button>
+      <div class="build-actions">
+        <button id="build-official" class="build-choice build-official" disabled>UFFICIALE</button>
+        <button id="build-beta" class="build-choice build-beta" disabled>BETA</button>
+        <button id="build-test" class="build-choice build-test" disabled title="Il backend TEST non è ancora collegato">TEST</button>
+      </div>
+      <p class="muted build-mode-hint">UFFICIALE: motore online · BETA: motore sperimentale online · TEST: in preparazione, backend non ancora collegato.</p>
       <p id="status" class="status">Add at least one ELF file to get started.</p>
       <div class="bar"><span id="progress"></span></div>
       <p class="muted">Generate your custom RunPayload.elf.</p>
