@@ -6,6 +6,34 @@ const MAX_PAUSE = 5000;
 
 let building = false;
 
+function normalizedName(file) {
+  return String(file?.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function payloadPriority(file) {
+  const name = normalizedName(file);
+  if (name.includes("kstuff")) return 0;
+  if (name.includes("shadowmountplus") || name.includes("backpork")) return 1;
+  if (/onionhen|nexhen|etahen|aniketos/.test(name)) return 3;
+  return 2;
+}
+
+function getPayloadConflicts() {
+  const mounts = files.filter(item => /shadowmountplus|backpork/.test(normalizedName(item.file)));
+  const hens = files.filter(item => /onionhen|nexhen|etahen|aniketos/.test(normalizedName(item.file)));
+  const conflicts = [];
+  if (mounts.length > 1) conflicts.push("Choose only one of ShadowMountPlus or BackPork: " + mounts.map(item => item.file.name).join(", ") + ".");
+  if (hens.length > 1) conflicts.push("Choose only one HEN payload (OnionHEN, NexHEN, EtaHEN or Aniketos): " + hens.map(item => item.file.name).join(", ") + ".");
+  return conflicts;
+}
+
+function insertPayloadInDefaultPosition(item) {
+  const priority = payloadPriority(item.file);
+  const index = files.findIndex(existing => payloadPriority(existing.file) > priority);
+  if (index === -1) files.push(item);
+  else files.splice(index, 0, item);
+}
+
 async function refreshBuildCounter() {
   const counter = $("#build-count");
   if (!counter) return;
@@ -118,7 +146,11 @@ function render() {
     }
   });
 
-  $("#build").disabled = !files.length || building;
+  const conflicts = getPayloadConflicts();
+  const warning = $("#payload-conflicts");
+  warning.hidden = conflicts.length === 0;
+  warning.textContent = conflicts.join(" ");
+  $("#build").disabled = !files.length || building || conflicts.length > 0;
   $("#files").disabled = building;
   $("#nonotify").disabled = building;
   $("#end-notification-enabled").disabled = building;
@@ -129,7 +161,7 @@ function add(fileList) {
   for (const file of fileList) {
     if (!file.name.toLowerCase().endsWith(".elf")) continue;
     if (!files.some(item => item.file.name === file.name && item.file.size === file.size)) {
-      files.push({ file, pause: DEFAULT_PAUSE });
+      insertPayloadInDefaultPosition({ file, pause: DEFAULT_PAUSE });
     }
   }
   render();
@@ -236,6 +268,11 @@ $("#end-notification-enabled").addEventListener("change", syncNotificationOption
 
 $("#build").addEventListener("click", async () => {
   if (!files.length || building) return;
+  const conflicts = getPayloadConflicts();
+  if (conflicts.length) {
+    setStatus("Fix the payload conflicts before building: " + conflicts.join(" "), 0);
+    return;
+  }
 
   const notificationEnabled = $("#end-notification-enabled").checked;
   const endMessage = $("#end-message").value.trim();
