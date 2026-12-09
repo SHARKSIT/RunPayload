@@ -5,6 +5,7 @@ const DEFAULT_PAUSE = 250;
 const MAX_PAUSE = 5000;
 
 let building = false;
+let dragState = null;
 
 function normalizedName(file) {
   return String(file?.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -63,6 +64,20 @@ function render() {
   files.forEach((item, index) => {
     const li = document.createElement("li");
     li.className = "payload-card";
+    li.dataset.index = String(index);
+
+    const handle = document.createElement("span");
+    handle.className = "payload-drag-handle";
+    handle.textContent = "⠿";
+    handle.title = "Drag to reorder";
+    handle.setAttribute("aria-label", "Drag to reorder payload");
+    handle.addEventListener("pointerdown", event => {
+      if (building || event.button > 0) return;
+      event.preventDefault();
+      dragState = { from: index, to: index };
+      li.classList.add("dragging");
+      handle.setPointerCapture?.(event.pointerId);
+    });
 
     const number = document.createElement("span");
     number.className = "payload-number";
@@ -116,7 +131,7 @@ function render() {
     };
 
     actions.append(up, down, remove);
-    li.append(number, details, actions);
+    li.append(handle, number, details, actions);
     $("#items").append(li);
 
     if (index < files.length - 1) {
@@ -156,6 +171,41 @@ function render() {
   $("#end-notification-enabled").disabled = building;
   syncNotificationOption();
 }
+
+function clearDragStyles() {
+  document.querySelectorAll(".payload-card.dragging, .payload-card.drag-over").forEach(card => {
+    card.classList.remove("dragging", "drag-over");
+  });
+}
+
+document.addEventListener("pointermove", event => {
+  if (!dragState) return;
+  event.preventDefault();
+  const target = document.elementFromPoint(event.clientX, event.clientY)?.closest(".payload-card");
+  if (!target) return;
+  const index = Number(target.dataset.index);
+  if (!Number.isInteger(index)) return;
+  dragState.to = index;
+  document.querySelectorAll(".payload-card.drag-over").forEach(card => card.classList.remove("drag-over"));
+  if (index !== dragState.from) target.classList.add("drag-over");
+}, { passive: false });
+
+document.addEventListener("pointerup", () => {
+  if (!dragState) return;
+  const { from, to } = dragState;
+  dragState = null;
+  clearDragStyles();
+  if (from !== to && to >= 0 && to < files.length) {
+    const [moved] = files.splice(from, 1);
+    files.splice(to, 0, moved);
+    render();
+  }
+});
+
+document.addEventListener("pointercancel", () => {
+  dragState = null;
+  clearDragStyles();
+});
 
 function add(fileList) {
   for (const file of fileList) {
