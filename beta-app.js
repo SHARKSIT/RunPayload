@@ -168,8 +168,7 @@ function render() {
   const buildDisabled = !files.length || building || conflicts.length > 0;
   $("#build-official").disabled = buildDisabled;
   $("#build-beta").disabled = buildDisabled;
-  // TEST stays disabled until its dedicated Worker route is deployed.
-  $("#build-test").disabled = true;
+  $("#build-test").disabled = buildDisabled;
   $("#files").disabled = building;
   $("#nonotify").disabled = building;
   $("#end-notification-enabled").disabled = building;
@@ -312,9 +311,11 @@ async function runBuild(mode) {
     setStatus("Fix the payload conflicts before building: " + conflicts.join(" "), 0);
     return;
   }
-  const routes = mode === "official"
-    ? { start: "/build", status: "/status", download: "/download", label: "UFFICIALE" }
-    : { start: "/beta/build", status: "/beta/status", download: "/beta/download", label: "BETA" };
+  const routes = {
+    official: { start: "/build", status: "/status", download: "/download", label: "UFFICIALE" },
+    beta: { start: "/beta/build", status: "/beta/status", download: "/beta/download", label: "BETA" },
+    test: { start: "/test/build", status: "/test/status", download: "/test/download", label: "TEST" }
+  }[mode];
   const notificationEnabled = $("#end-notification-enabled").checked;
   const endMessage = $("#end-message").value.trim();
   if (notificationEnabled && !endMessage) {
@@ -356,6 +357,7 @@ async function runBuild(mode) {
 $("#end-notification-enabled").addEventListener("change", syncNotificationOption);
 $("#build-official").addEventListener("click", () => runBuild("official"));
 $("#build-beta").addEventListener("click", () => runBuild("beta"));
+$("#build-test").addEventListener("click", () => runBuild("test"));
 
 render();
 syncNotificationOption();
