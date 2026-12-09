@@ -5,6 +5,35 @@ const DEFAULT_PAUSE = 250;
 const MAX_PAUSE = 5000;
 
 let building = false;
+let dragState = null;
+
+function normalizedName(file) {
+  return String(file?.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function payloadPriority(file) {
+  const name = normalizedName(file);
+  if (name.includes("kstuff")) return 0;
+  if (name.includes("shadowmountplus") || name.includes("backpork")) return 1;
+  if (/onionhen|nexhen|etahen|aniketos/.test(name)) return 3;
+  return 2;
+}
+
+function getPayloadConflicts() {
+  const mounts = files.filter(item => /shadowmountplus|backpork/.test(normalizedName(item.file)));
+  const hens = files.filter(item => /onionhen|nexhen|etahen|aniketos/.test(normalizedName(item.file)));
+  const conflicts = [];
+  if (mounts.length > 1) conflicts.push("Choose only one of ShadowMountPlus or BackPork: " + mounts.map(item => item.file.name).join(", ") + ".");
+  if (hens.length > 1) conflicts.push("Choose only one HEN payload (OnionHEN, NexHEN, EtaHEN or Aniketos): " + hens.map(item => item.file.name).join(", ") + ".");
+  return conflicts;
+}
+
+function insertPayloadInDefaultPosition(item) {
+  const priority = payloadPriority(item.file);
+  const index = files.findIndex(existing => payloadPriority(existing.file) > priority);
+  if (index === -1) files.push(item);
+  else files.splice(index, 0, item);
+}
 
 async function refreshBuildCounter() {
   const counter = $("#build-count");
@@ -35,6 +64,20 @@ function render() {
   files.forEach((item, index) => {
     const li = document.createElement("li");
     li.className = "payload-card";
+    li.dataset.index = String(index);
+
+    const handle = document.createElement("span");
+    handle.className = "payload-drag-handle";
+    handle.textContent = "⠿";
+    handle.title = "Drag to reorder";
+    handle.setAttribute("aria-label", "Drag to reorder payload");
+    handle.addEventListener("pointerdown", event => {
+      if (building || event.button > 0) return;
+      event.preventDefault();
+      dragState = { from: index, to: index };
+      li.classList.add("dragging");
+      handle.setPointerCapture?.(event.pointerId);
+    });
 
     const number = document.createElement("span");
     number.className = "payload-number";
@@ -88,7 +131,7 @@ function render() {
     };
 
     actions.append(up, down, remove);
-    li.append(number, details, actions);
+    li.append(handle, number, details, actions);
     $("#items").append(li);
 
     if (index < files.length - 1) {
@@ -118,7 +161,11 @@ function render() {
     }
   });
 
-  $("#build").disabled = !files.length || building;
+  const conflicts = getPayloadConflicts();
+  const warning = $("#payload-conflicts");
+  warning.hidden = conflicts.length === 0;
+  warning.textContent = conflicts.join(" ");
+  $("#build").disabled = !files.length || building || conflicts.length > 0;
   $("#files").disabled = building;
   $("#nonotify").disabled = building;
   $("#end-notification-enabled").disabled = building;
@@ -129,7 +176,7 @@ function add(fileList) {
   for (const file of fileList) {
     if (!file.name.toLowerCase().endsWith(".elf")) continue;
     if (!files.some(item => item.file.name === file.name && item.file.size === file.size)) {
-      files.push({ file, pause: DEFAULT_PAUSE });
+      insertPayloadInDefaultPosition({ file, pause: DEFAULT_PAUSE });
     }
   }
   render();
@@ -154,6 +201,41 @@ $("#drop").addEventListener("drop", event => {
   event.preventDefault();
   $("#drop").classList.remove("dragover");
   if (!building) add(event.dataTransfer.files);
+});
+
+function clearDragStyles() {
+  document.querySelectorAll(".payload-card.dragging, .payload-card.drag-over").forEach(card => {
+    card.classList.remove("dragging", "drag-over");
+  });
+}
+
+document.addEventListener("pointermove", event => {
+  if (!dragState) return;
+  event.preventDefault();
+  const target = document.elementFromPoint(event.clientX, event.clientY)?.closest(".payload-card");
+  if (!target) return;
+  const index = Number(target.dataset.index);
+  if (!Number.isInteger(index)) return;
+  dragState.to = index;
+  document.querySelectorAll(".payload-card.drag-over").forEach(card => card.classList.remove("drag-over"));
+  if (index !== dragState.from) target.classList.add("drag-over");
+}, { passive: false });
+
+document.addEventListener("pointerup", () => {
+  if (!dragState) return;
+  const { from, to } = dragState;
+  dragState = null;
+  clearDragStyles();
+  if (from !== to && to >= 0 && to < files.length) {
+    const [moved] = files.splice(from, 1);
+    files.splice(to, 0, moved);
+    render();
+  }
+});
+
+document.addEventListener("pointercancel", () => {
+  dragState = null;
+  clearDragStyles();
 });
 
 async function fetchGetWithRetry(url, attempts = 4) {
@@ -236,6 +318,11 @@ $("#end-notification-enabled").addEventListener("change", syncNotificationOption
 
 $("#build").addEventListener("click", async () => {
   if (!files.length || building) return;
+  const conflicts = getPayloadConflicts();
+  if (conflicts.length) {
+    setStatus("Fix the payload conflicts before building: " + conflicts.join(" "), 0);
+    return;
+  }
 
   const notificationEnabled = $("#end-notification-enabled").checked;
   const endMessage = $("#end-message").value.trim();
