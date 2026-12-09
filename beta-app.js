@@ -165,7 +165,11 @@ function render() {
   const warning = $("#payload-conflicts");
   warning.hidden = conflicts.length === 0;
   warning.textContent = conflicts.join(" ");
-  $("#build").disabled = !files.length || building || conflicts.length > 0;
+  const buildDisabled = !files.length || building || conflicts.length > 0;
+  $("#build-official").disabled = buildDisabled;
+  $("#build-beta").disabled = buildDisabled;
+  // TEST stays disabled until its dedicated Worker route is deployed.
+  $("#build-test").disabled = true;
   $("#files").disabled = building;
   $("#nonotify").disabled = building;
   $("#end-notification-enabled").disabled = building;
@@ -271,49 +275,87 @@ async function requestJson(path, options = {}) {
   return data;
 }
 
-async function waitForBuild(job) {
+async function waitForBuild(job, routes, label) {
   const started = Date.now();
-
   while (Date.now() - started < 20 * 60 * 1000) {
-    const result = await requestJson("/beta/status?job=" + encodeURIComponent(job));
-
+    const result = await requestJson(routes.status + "?job=" + encodeURIComponent(job));
     if (result.ready) {
-      setStatus("Build completed! Retrieving RunPayload.elf…", 95);
-      const response = await fetchGetWithRetry(API + "/beta/download?job=" + encodeURIComponent(job));
+      setStatus(label + " build completed! Retrieving RunPayload.elf…", 95);
+      const response = await fetchGetWithRetry(API + routes.download + "?job=" + encodeURIComponent(job));
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
         throw new Error(error.error || "Unable to download the build artifact.");
       }
-
       const blob = await response.blob();
       const url = URL.createObjectURL(blob);
       const link = $("#runlink");
       link.href = url;
-      link.download = "RunPayload-" + job + ".zip";
-      link.textContent = "Download RunPayload.elf + NoNotify report (ZIP)";
+      link.download = "RunPayload-" + label + "-" + job + ".zip";
+      link.textContent = "Download " + label + " RunPayload.elf (ZIP)";
       link.removeAttribute("target");
       link.hidden = false;
-      setStatus("Done! The ZIP contains RunPayload.elf and nonotify-report.txt with per-payload patch results.", 100);
+      setStatus("Done! " + label + " ZIP is ready.", 100);
       await refreshBuildCounter();
       return;
     }
-
-    if (result.status === "completed") {
-      throw new Error("The build finished with result: " + (result.conclusion || "unknown") + ".");
-    }
-
-    setStatus(
-      result.status === "in_progress"
-        ? "Build in progress on GitHub Actions…"
-        : "Build queued on GitHub Actions…",
-      85
-    );
+    if (result.status === "completed") throw new Error("The build finished with result: " + (result.conclusion || "unknown") + ".");
+    setStatus(result.status === "in_progress" ? label + " build in progress on GitHub Actions…" : label + " build queued on GitHub Actions…", 85);
     await new Promise(resolve => setTimeout(resolve, 5000));
   }
-
   throw new Error("Maximum wait time exceeded. Check the build details.");
 }
 
+async function runBuild(mode) {
+  if (!files.length || building) return;
+  const conflicts = getPayloadConflicts();
+  if (conflicts.length) {
+    setStatus("Fix the payload conflicts before building: " + conflicts.join(" "), 0);
+    return;
+  }
+  const routes = mode === "official"
+    ? { start: "/build", status: "/status", download: "/download", label: "UFFICIALE" }
+    : { start: "/beta/build", status: "/beta/status", download: "/beta/download", label: "BETA" };
+  const notificationEnabled = $("#end-notification-enabled").checked;
+  const endMessage = $("#end-message").value.trim();
+  if (notificationEnabled && !endMessage) {
+    setStatus("Enter a final PS5 notification message.", 0);
+    $("#end-message").focus();
+    return;
+  }
+  if (notificationEnabled && new TextEncoder().encode(endMessage).length > 3000) {
+    setStatus("The final notification must not exceed 3000 UTF-8 bytes.", 0);
+    $("#end-message").focus();
+    return;
+  }
+  building = true;
+  $("#runlink").hidden = true;
+  render();
+  setStatus("Preparing " + routes.label + " build…", 5);
+  try {
+    const form = new FormData();
+    files.forEach((item, index) => {
+      const originalName = item.file.name.replace(/\.elf$/i, "").replace(/[^a-zA-Z0-9._-]/g, "_").replace(/^\.+/, "").slice(0, 100) || "Unknown_payload";
+      const uploadName = String(index).padStart(4, "0") + "-p" + item.pause + ($("#nonotify").checked ? "-nn" : "") + "-" + originalName + ".elf";
+      form.append("files", item.file, uploadName);
+    });
+    form.append("start_message", "RunPayload");
+    form.append("end_message", notificationEnabled ? endMessage : "RunPayload");
+    form.append("end_notification_enabled", notificationEnabled ? "true" : "false");
+    const started = await requestJson(routes.start, { method: "POST", body: form });
+    if (!started.job) throw new Error("The service did not return a build ID.");
+    setStatus(routes.label + " payloads uploaded. Waiting for the build…", 75);
+    await waitForBuild(started.job, routes, routes.label);
+  } catch (error) {
+    setStatus(routes.label + " error: " + error.message, 0);
+  } finally {
+    building = false;
+    render();
+  }
+}
+
+$("#end-notification-enabled").addEventListener("change", syncNotificationOption);
+$("#build-official").addEventListener("click", () => runBuild("official"));
+$("#build-beta").addEventListener("click", () => runBuild("beta"));
 $("#end-notification-enabled").addEventListener("change", syncNotificationOption);
 
 $("#build").addEventListener("click", async () => {
