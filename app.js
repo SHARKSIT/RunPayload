@@ -14,7 +14,7 @@ function normalizedName(file) {
 
 function payloadPriority(file) {
   const name = normalizedName(file);
-  if (name.includes("kstuff")) return 0;
+  if (name.includes("kstuff") || name.includes("runpkgng") || name.includes("rungamesng")) return 0;
   if (name.includes("shadowmountplus") || name.includes("backpork")) return 1;
   if (/onionhen|nexhen|etahen|aniketos/.test(name)) return 3;
   return 2;
