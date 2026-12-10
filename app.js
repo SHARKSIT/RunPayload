@@ -27,7 +27,7 @@ function getPayloadConflicts() {
     const name = normalizedName(item.file);
     if (name.includes("rungamesng")) {
       components.kstuff.push(item); components.shadowmountplus.push(item);
-    } else if (name.includes("runpkGng".toLowerCase())) {
+    } else if (name.includes("runpkgng")) {
       components.kstuff.push(item); components.backpork.push(item);
     } else {
       if (name.includes("kstuff")) components.kstuff.push(item);
