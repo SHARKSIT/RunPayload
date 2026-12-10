@@ -3,6 +3,7 @@ const API = "https://runpayload-api.sharksit.workers.dev";
 const files = [];
 const DEFAULT_PAUSE = 250;
 const MAX_PAUSE = 5000;
+const BUILD_MAINTENANCE = true;
 
 let building = false;
 let dragState = null;
@@ -165,7 +166,7 @@ function render() {
   const warning = $("#payload-conflicts");
   warning.hidden = conflicts.length === 0;
   warning.textContent = conflicts.join(" ");
-  $("#build").disabled = !files.length || building || conflicts.length > 0;
+  $("#build").disabled = BUILD_MAINTENANCE || !files.length || building || conflicts.length > 0;
   $("#files").disabled = building;
   $("#nonotify").disabled = building;
   $("#end-notification-enabled").disabled = building;
@@ -317,6 +318,10 @@ async function waitForBuild(job) {
 $("#end-notification-enabled").addEventListener("change", syncNotificationOption);
 
 $("#build").addEventListener("click", async () => {
+  if (BUILD_MAINTENANCE) {
+    setStatus("Build temporarily disabled — maintenance in progress.", 0);
+    return;
+  }
   if (!files.length || building) return;
   const conflicts = getPayloadConflicts();
   if (conflicts.length) {
@@ -369,4 +374,5 @@ $("#build").addEventListener("click", async () => {
 
 render();
 syncNotificationOption();
+if (BUILD_MAINTENANCE) setStatus("Build temporarily disabled — maintenance in progress.", 0);
 refreshBuildCounter();
