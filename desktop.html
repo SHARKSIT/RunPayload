@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#020618">
+  <title>RunPayload Desktop – Windows</title>
+  <link rel="stylesheet" href="style.css?v=32">
+  <style>
+    .desktop-hero{padding:30px 26px;text-align:center}
+    .desktop-icon{font-size:48px;line-height:1;margin-bottom:14px}
+    .desktop-hero h2{justify-content:center;font-size:clamp(23px,4vw,30px);margin-bottom:12px}
+    .desktop-hero h2:before{display:none}
+    .desktop-lead{max-width:570px;margin:0 auto;color:#a9bad0;font-size:14px;line-height:1.7}
+    .download-button{display:block;width:min(100%,360px);margin:24px auto 10px;padding:16px 20px;border:1px solid #00d294;border-radius:11px;background:linear-gradient(105deg,#00d294,#009767);color:#03251d;text-decoration:none;text-align:center;font-size:16px;font-weight:850;box-shadow:0 7px 22px rgba(0,187,127,.2);transition:filter .15s,transform .15s}
+    .download-button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+    .price-note{margin:0;color:#8fa4c0;font-size:12px;text-align:center}
+    .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .feature{padding:16px;border:1px solid rgba(84,162,255,.23);border-radius:12px;background:rgba(8,15,32,.55)}
+    .feature strong{display:block;margin-bottom:6px;color:#e8f2ff;font-size:13px}
+    .feature p{margin:0;color:#91a7c3;font-size:12px;line-height:1.55}
+    .back-link{display:inline-block;margin:0 0 18px;color:#8abaff;text-decoration:none;font-size:13px;font-weight:700}
+    .back-link:hover{color:#fff}
+    @media(max-width:560px){.desktop-hero{padding:24px 17px}.feature-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <span class="brand-mark" role="img" aria-label="Shark">🦈</span>
+        <div>
+          <h1>RunPayload</h1>
+          <p>Desktop edition for Windows</p>
+        </div>
+      </div>
+      <a class="repo" href="https://t.me/consiglieguide" target="_blank" rel="noreferrer">Telegram ↗</a>
+    </header>
+
+    <a class="back-link" href="./index.html">← Back to RunPayload Web</a>
+
+    <section class="panel desktop-hero">
+      <div class="desktop-icon" aria-hidden="true">🖥️</div>
+      <h2>RunPayload Desktop</h2>
+      <p class="desktop-lead">Create your own all-in-one PS5 payload ELF with a dedicated Windows application. Combine payloads, choose their execution order and configure your options in one place.</p>
+      <a class="download-button" href="https://ko-fi.com/s/96a26c88ea" target="_blank" rel="noopener noreferrer">↓ Get RunPayload Desktop</a>
+      <p class="price-note">Free to download (€0) · Optional support is appreciated</p>
+    </section>
+
+    <section class="panel">
+      <h2>Features</h2>
+      <div class="feature-grid">
+        <article class="feature">
+          <strong>＋ Combine payloads</strong>
+          <p>Merge multiple PS5 payloads into a single ELF file.</p>
+        </article>
+        <article class="feature">
+          <strong>↕ Custom execution order</strong>
+          <p>Arrange payloads in the exact order you want them to run.</p>
+        </article>
+        <article class="feature">
+          <strong>⏱ Custom pauses</strong>
+          <p>Set individual delays between payloads, measured in milliseconds.</p>
+        </article>
+        <article class="feature">
+          <strong>🔕 NoNotify</strong>
+          <p>Suppress debug notifications in supported payloads. Native PS5 system notifications remain enabled.</p>
+        </article>
+        <article class="feature">
+          <strong>🔔 Custom final notification</strong>
+          <p>Set your own message to be shown after the last payload has been sent.</p>
+        </article>
+        <article class="feature">
+          <strong>🪟 Made for Windows</strong>
+          <p>A desktop workflow for building and managing your custom RunPayload ELF.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Download</h2>
+      <p>RunPayload Desktop is available through Ko-fi as a free download. Set the price to <strong>€0</strong> to get it; an optional contribution is entirely up to you.</p>
+      <a class="download-button" href="https://ko-fi.com/s/96a26c88ea" target="_blank" rel="noopener noreferrer">Get it free on Ko-fi ↗</a>
+      <p class="price-note">Windows · Download provided on Ko-fi</p>
+    </section>
+
+    <footer>
+      <div>RunPayload · <a href="https://t.me/consiglieguide" target="_blank" rel="noreferrer"><strong>@consiglieguide</strong></a></div>
+      <div class="version">Desktop Edition</div>
+    </footer>
+  </main>
+</body>
+</html>
