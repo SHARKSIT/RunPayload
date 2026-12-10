@@ -21,14 +21,28 @@ function payloadPriority(file) {
 }
 
 function getPayloadConflicts() {
-  const mounts = files.filter(item => /shadowmountplus|backpork/.test(normalizedName(item.file)));
+  const components = { kstuff: [], shadowmountplus: [], backpork: [] };
   const hens = files.filter(item => /onionhen|nexhen|etahen|aniketos/.test(normalizedName(item.file)));
+  for (const item of files) {
+    const name = normalizedName(item.file);
+    if (name.includes("rungamesng")) {
+      components.kstuff.push(item); components.shadowmountplus.push(item);
+    } else if (name.includes("runpkGng".toLowerCase())) {
+      components.kstuff.push(item); components.backpork.push(item);
+    } else {
+      if (name.includes("kstuff")) components.kstuff.push(item);
+      if (name.includes("shadowmountplus")) components.shadowmountplus.push(item);
+      if (name.includes("backpork")) components.backpork.push(item);
+    }
+  }
   const conflicts = [];
-  if (mounts.length > 1) conflicts.push("Choose only one of ShadowMountPlus or BackPork: " + mounts.map(item => item.file.name).join(", ") + ".");
+  for (const [component, items] of Object.entries(components)) {
+    if (items.length > 1) conflicts.push("Multiple payloads include " + (component === "kstuff" ? "Kstuff" : component === "shadowmountplus" ? "ShadowMountPlus" : "BackPork") + ": " + items.map(item => item.file.name).join(", ") + ".");
+  }
+  if (components.shadowmountplus.length && components.backpork.length) conflicts.push("ShadowMountPlus and BackPork cannot be used together: " + [...components.shadowmountplus, ...components.backpork].map(item => item.file.name).join(", ") + ".");
   if (hens.length > 1) conflicts.push("Choose only one HEN payload (OnionHEN, NexHEN, EtaHEN or Aniketos): " + hens.map(item => item.file.name).join(", ") + ".");
   return conflicts;
 }
-
 function insertPayloadInDefaultPosition(item) {
   const priority = payloadPriority(item.file);
   const index = files.findIndex(existing => payloadPriority(existing.file) > priority);
