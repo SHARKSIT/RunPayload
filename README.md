@@ -2,6 +2,8 @@
 
 https://sharksit.github.io/RunPayload/
 
+Windows: https://sharksit.github.io/RunPayload/desktop.html
+
 Web-based PS5 ELF payload bundler. It embeds each uploaded ELF unchanged in a single PS5 launcher and sends them sequentially to the local ELF loader at 127.0.0.1:9021.
 
 - Upload multiple prebuilt ELF files.
